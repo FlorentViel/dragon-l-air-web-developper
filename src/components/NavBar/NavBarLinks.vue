@@ -14,7 +14,7 @@
         }
       ]">
       {{ navItem.title }}
-      <span :class="theme.isDarkMode ? 'dark-mode' : 'light-mode'" class="close-navItem">x</span>
+      <CloseIcon :theme="theme" class="close-navItem" />
     </router-link>
     </div>
 
@@ -26,6 +26,7 @@
 <script>
 import BurgerMenu from './BurgerMenu.vue';
 import ToggleDarkMode from './ToggleDarkMode.vue';
+import CloseIcon from './CloseIcon.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
@@ -36,6 +37,7 @@ export default {
   components: {
     BurgerMenu,
     ToggleDarkMode,
+    CloseIcon,
     FontAwesomeIcon
   },
   props: ['theme', 'navBar', 'isMenuOpen'],
@@ -144,6 +146,9 @@ export default {
   padding: 10px;
   cursor: pointer;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   &.link-section-dark {
     background-color: $bgDarkNav;
     transition: background-color 0.3s ease-in-out;
@@ -177,6 +182,16 @@ export default {
     border-radius: 5px 5px 0 0;
     transition: border-bottom 0.3s ease-in-out;
     margin-bottom: -1px;
+  }
+}
+
+.close-navItem {
+  margin-left: $spacing-sm;
+  opacity: 0.7;
+  transition: opacity $transition-duration ease;
+  
+  &:hover {
+    opacity: 1;
   }
 }
 

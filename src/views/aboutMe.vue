@@ -1,11 +1,11 @@
 <template>
   <section id="about" class="container">
-    <div>
+    <div class="content-block">
       <div id="card">
         <div>
           <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">&Agrave; propos de moi</h1>
         </div>
-        <section :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'" class="blocPresentation text-style">
+        <section :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'" class="content-body text-style">
           <div>
             
             <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="animate-text title h1">Florent Vieville <br> Développeur web freelance</h2>
@@ -197,23 +197,8 @@ const accordionStyle = (index) => {
 
 <style lang="scss" scoped>
 
-.container {
-  @include flex-center;
-  flex-direction: column;
-  width: 90vw;
-  margin: 0 auto;
-  padding: $spacing-2xl $spacing-xl;
-  
-  @media (max-width: $breakpoint-lg) {
-    width: 95vw;
-    padding: $spacing-xl $spacing-lg;
-  }
-  
-  @media (max-width: $breakpoint-md) {
-    width: 98vw;
-    padding: $spacing-lg $spacing-md;
-  }
-}
+
+/* Styles maintenant gérés par .content-block dans _utils.scss */
 
 .about-me-content {
   display: flex;
@@ -229,67 +214,7 @@ const accordionStyle = (index) => {
   margin-bottom: $spacing-lg;
 }
 
-.blocPresentation {
-  @include border-radius($border-radius-lg);
-  padding: $spacing-3xl;
-  transition: all $transition-duration ease-in-out;
-  width: 100%;
-  margin: 0 auto;
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
-  
-  /* Effet de bordure lumineuse */
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: $border-radius-lg;
-    padding: 2px;
-    background: $gradientLightPrimary;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0.3;
-    transition: opacity $transition-duration ease;
-    pointer-events: none !important;
-    z-index: -1;
-  }
-  
-  &:hover::before {
-    opacity: 0.6;
-  }
-  
-  .main-bloc-light & {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: $shadowMedium;
-    
-    &::before {
-      background: $gradientLightPrimary;
-    }
-  }
-  
-  .main-bloc-dark & {
-    background: rgba(30, 41, 59, 0.95);
-    box-shadow: $shadowMedium;
-    
-    &::before {
-      background: $gradientDarkPrimary;
-    }
-  }
-  
-  @media (max-width: $breakpoint-lg) {
-    padding: $spacing-xl;
-    max-width: 100%;
-  }
-  
-  @media (max-width: $breakpoint-md) {
-    padding: $spacing-lg;
-  }
-}
+/* Styles maintenant gérés par .content-body dans _utils.scss */
 
 .float-start {
   float: left;

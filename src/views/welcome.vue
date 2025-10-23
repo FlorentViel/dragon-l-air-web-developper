@@ -1,6 +1,6 @@
 <template>
-  <section id="welcome" class="section container">
-    <div class="welcome-content">
+  <section id="welcome" class="section">
+    <div class="content-block">
               <div
           id="content"
           class="content-body"
@@ -212,30 +212,7 @@ onMounted(() => {
   }
 }
 
-.welcome-content {
-  @include flex-center;
-  margin: 0 auto;
-  padding: 0 $spacing-2xl;
-  width: 100%;
-  max-width: 1600px;
-  position: relative;
-  z-index: 2;
-
-  @media (max-width: $breakpoint-xl) {
-    max-width: 80vw;
-    padding: 0 $spacing-xl;
-  }
-
-  @media (max-width: $breakpoint-lg) {
-    max-width: 80vw;
-    padding: 0 $spacing-lg;
-  }
-
-  @media (max-width: $breakpoint-md) {
-    max-width: 80vw;
-    padding: 0 $spacing-md;
-  }
-}
+/* Styles maintenant gérés par .content-block dans _utils.scss */
 
 /* Profile picture */
 .profile-picture-container {
@@ -328,91 +305,9 @@ onMounted(() => {
   }
 }
 
-/* Content body */
+/* Styles de contenu spécifiques à Welcome */
 .content-body {
-  width: 100%;
-  min-width: 1200px;
-  max-width: 80vw;
   gap: $spacing-2xl;
-  @include flex-column;
-  @include flex-center;
-  padding: $spacing-3xl;
-  border-radius: $border-radius-xl;
-  transition: all $transition-duration ease;
-  backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
-  box-shadow: $shadowHeavy;
-  text-align: center;
-  
-  /* Effet de bordure lumineuse */
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: $border-radius-xl;
-    padding: 2px;
-    background: $gradientLightPrimary;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0.5;
-    transition: opacity $transition-duration ease;
-    pointer-events: none !important;
-    z-index: -1;
-  }
-  
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadowHeavy, 0 25px 50px rgba(116, 108, 247, 0.2);
-    
-    &::before {
-      opacity: 0.8;
-    }
-  }
-  
-  .main-bloc-light & {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: $shadowHeavy;
-    &::before {
-      background: $gradientLightPrimary;
-    }
-  }
-  
-  .dark-mode & {
-    background: rgba(30, 41, 59, 0.95);
-    box-shadow: $shadowHeavy;
-    border-color: rgba(255, 255, 255, 0.1);
-    
-    &:hover {
-      box-shadow: $shadowHeavy, 0 25px 50px rgba(53, 64, 253, 0.3);
-    }
-    
-    &::before {
-      background: $gradientDarkPrimary;
-    }
-  }
-  
-  @media (max-width: $breakpoint-xl) {
-    min-width: auto;
-    max-width: 80vw;
-    padding: $spacing-2xl;
-  }
-  
-  @media (max-width: $breakpoint-lg) {
-    min-width: auto;
-    max-width: 80vw;
-    padding: $spacing-2xl;
-    text-align: center;
-  }
-  
-  @media (max-width: $breakpoint-md) {
-    padding: $spacing-xl;
-    gap: $spacing-xl;
-  }
 }
 
 .content-header {
