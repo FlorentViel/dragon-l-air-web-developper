@@ -9,12 +9,19 @@
           <div>
             
             <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="animate-text title h1">Florent Vieville <br> Développeur web freelance</h2>
-            <div class="d-flex">
-              <img src="./../assets/images/pictures/photo-profil-removebg.png" class="img-fluid photo-profil" alt="Photo de profil"/>
+            <div class="photo-card">
+              <img src="./../assets/images/pictures/photo-profil-removebg.png" class="img-fluid photo-profil" alt="Photo de profil Florent Vieville"/>
+            </div>
+            <div class="tech-stack" v-if="techStack.length">
+              <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="tech-title">Stack technique</h3>
+              <div class="tech-badges">
+                <span v-for="tech in techStack" :key="tech" class="tech-badge" :class="theme.isDarkMode ? 'badge-dark' : 'badge-light'">{{ tech }}</span>
+              </div>
             </div>
             <section class="about-me-content">
               <article class="accordion-item" @click="toggleAccordion(0)" :class="{ active: activeIndex === 0 }">
                 <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
+                  <font-awesome-icon :icon="['fas', 'user']" class="accordion-section-icon" />
                   Qui suis-je ?
                   <font-awesome-icon 
                     :icon="['fas', 'arrow-down']" 
@@ -38,6 +45,7 @@
 
               <article class="accordion-item" @click="toggleAccordion(1)" :class="{ active: activeIndex === 1 }">
                 <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
+                  <font-awesome-icon :icon="['fas', 'briefcase']" class="accordion-section-icon" />
                   Mon parcours professionnel
                   <font-awesome-icon 
                     :icon="['fas', 'arrow-down']" 
@@ -55,7 +63,7 @@
                   <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="paragraphe">
                     <strong>Formation :</strong><br>
                     • Formation SEO : LIVEMENTOR Paris (septembre 2024)<br>
-                    • Management et entreprenariat : EME-BGE Beauvais (juin 2024)<br>
+                    • Management et entrepreneuriat : EME-BGE Beauvais (juin 2024)<br>
                     • Titre pro développeur web et web mobile : AFCI Saint-Quentin (2021-2022)<br>
                     • Certificat développeur et intégrateur web : WEBFORCE 3 Lille (2018)
                   </p>
@@ -71,6 +79,7 @@
 
               <article class="accordion-item" @click="toggleAccordion(2)" :class="{ active: activeIndex === 2 }">
                 <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
+                  <font-awesome-icon :icon="['fas', 'code']" class="accordion-section-icon" />
                   Mes compétences
                   <font-awesome-icon 
                     :icon="['fas', 'arrow-down']" 
@@ -114,6 +123,7 @@
 
               <article class="accordion-item" @click="toggleAccordion(3)" :class="{ active: activeIndex === 3 }">
                 <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
+                  <font-awesome-icon :icon="['fas', 'heart']" class="accordion-section-icon" />
                   Ma philosophie de travail
                   <font-awesome-icon 
                     :icon="['fas', 'arrow-down']" 
@@ -141,6 +151,7 @@
 
               <article class="accordion-item" @click="toggleAccordion(4)" :class="{ active: activeIndex === 4 }">
                 <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
+                  <font-awesome-icon :icon="['fas', 'star']" class="accordion-section-icon" />
                   Pourquoi me choisir ?
                   <font-awesome-icon 
                     :icon="['fas', 'arrow-down']" 
@@ -180,6 +191,7 @@ import { ref } from 'vue';
 
 const props = defineProps(['theme']);
 const activeIndex = ref(0);
+const techStack = ref(['Vue.js', 'JavaScript', 'PHP', 'Node.js', 'Symfony', 'HTML/CSS', 'Sass', 'Git', 'Figma']);
 
 const toggleAccordion = (index) => {
   activeIndex.value = activeIndex.value === index ? null : index;
@@ -227,16 +239,79 @@ const accordionStyle = (index) => {
   margin-bottom: $spacing-md;
 }
 
+.photo-card {
+  padding: $spacing-md;
+  border-radius: $border-radius-lg;
+  background: linear-gradient(135deg, rgba(116, 108, 247, 0.1) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border: 1px solid rgba(116, 108, 247, 0.2);
+  margin: 0 auto $spacing-xl auto;
+  display: inline-block;
+
+  .main-bloc-dark & {
+    background: linear-gradient(135deg, rgba(53, 64, 253, 0.15) 0%, rgba(113, 2, 255, 0.05) 100%);
+    border-color: rgba(53, 64, 253, 0.3);
+  }
+}
+
 .photo-profil {
   width: 100%;
   max-width: 200px;
-  margin: 0 auto $spacing-lg auto;
+  margin: 0 auto;
   border-radius: $border-radius;
   box-shadow: $shadowLight;
+  display: block;
   
   @media (max-width: $breakpoint-md) {
     max-width: 150px;
   }
+}
+
+.tech-stack {
+  margin: $spacing-xl 0;
+  text-align: center;
+}
+
+.tech-title {
+  font-size: 1.25rem;
+  margin-bottom: $spacing-md;
+  font-weight: 600;
+}
+
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  justify-content: center;
+}
+
+.tech-badge {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-xl;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all $transition-duration ease;
+
+  &.badge-light {
+    background: rgba(116, 108, 247, 0.15);
+    color: $mediumSlateBlue;
+    border: 1px solid rgba(116, 108, 247, 0.3);
+  }
+
+  &.badge-dark {
+    background: rgba(53, 64, 253, 0.2);
+    color: $textSecondaryDark;
+    border: 1px solid rgba(53, 64, 253, 0.3);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadowLight;
+  }
+}
+
+.accordion-section-icon {
+  margin-right: $spacing-sm;
+  opacity: 0.8;
 }
 
 .paragraphe {
@@ -281,6 +356,7 @@ const accordionStyle = (index) => {
   align-items: center;
   font-size: 1.125rem;
   font-weight: 600;
+  gap: $spacing-md;
   
   &:hover {
     background-color: rgba($StartLightGradient, 0.1);

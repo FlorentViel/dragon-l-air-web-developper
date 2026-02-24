@@ -6,22 +6,22 @@
         <div class="contact-info">
           <div class="contact-item">
             <font-awesome-icon :icon="['fas', 'phone']" />
-            <span>06 48 74 42 30</span>
+            <a :href="`tel:${socialLinks.phone.replace(/\s/g, '')}`">{{ socialLinks.phone }}</a>
           </div>
           <div class="contact-item">
             <font-awesome-icon :icon="['fas', 'envelope']" />
-            <a href="mailto:florent.vieville03@gmail.com">florent.vieville03@gmail.com</a>
+            <a :href="`mailto:${socialLinks.email}`">{{ socialLinks.email }}</a>
           </div>
         </div>
         <div class="social-links">
-          <a href="#" class="social-link">
+          <a :href="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin"></i>
           </a>
-          <a href="#" class="social-link">
+          <a :href="socialLinks.github" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>
           </a>
-          <a href="#" class="social-link">
-            <i class="fa-brands fa-facebook"></i>
+          <a :href="`mailto:${socialLinks.email}`" class="social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
           </a>
         </div>
       </div>
@@ -32,9 +32,10 @@
 </template>
 
 <script setup>
-import { ref, computed, defineProps, defineEmits } from 'vue';
+import { ref, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { Logo, NavBarLinks, FakeSearchBar } from '@/config/components.js';
+import { socialLinks } from '@/config/social';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons';
@@ -47,9 +48,9 @@ const emit = defineEmits(['toggle-theme-request']);
 const activenavItem = ref(0);
 const navBar = ref([
   { title: 'Accueil', route: 'home' },
-  { title: '\u00C0 propos', route: 'aboutMe' },
-  { title: 'Mes service', route: 'service' },
-  { title: 'Mes projets', route: 'projet' },
+  { title: 'À propos', route: 'aboutMe' },
+  { title: 'Mes services', route: 'service' },
+  { title: 'Mes réalisations', route: 'projet' },
   { title: 'Contact', route: 'contact' },
 ]);
 const isMenuOpen = ref(false);

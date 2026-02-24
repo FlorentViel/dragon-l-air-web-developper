@@ -334,4 +334,75 @@
   color: $textParagraph;
   font-family: $font-family;
 }
+
+/* Mixins pour les tailles de titres responsives */
+@mixin title-size-h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: $spacing-lg;
+}
+
+@mixin title-size-h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: $spacing-md;
+}
+
+@mixin title-size-h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: $spacing-sm;
+}
+
+/* Classes utilitaires pour les espaces typographiques */
+.text-spacing-tight {
+  margin-bottom: $spacing-xs;
+}
+
+.text-spacing-normal {
+  margin-bottom: $spacing-sm;
+}
+
+.text-spacing-relaxed {
+  margin-bottom: $spacing-md;
+}
+
+.text-spacing-loose {
+  margin-bottom: $spacing-lg;
+}
+
+/* Espaces spécifiques pour les titres */
+.title-spacing-h1 {
+  margin-top: $spacing-xl;
+  margin-bottom: $spacing-lg;
+}
+
+.title-spacing-h2 {
+  margin-top: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.title-spacing-h3 {
+  margin-top: $spacing-md;
+  margin-bottom: $spacing-sm;
+}
+
+/* Espaces pour les paragraphes */
+.paragraph-spacing {
+  margin-bottom: $spacing-md;
+  line-height: 1.7;
+}
+
+.paragraph-spacing-tight {
+  margin-bottom: $spacing-sm;
+  line-height: 1.6;
+}
+
+.paragraph-spacing-loose {
+  margin-bottom: $spacing-lg;
+  line-height: 1.8;
+}
   

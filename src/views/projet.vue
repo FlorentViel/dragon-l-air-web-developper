@@ -1,7 +1,8 @@
 <template>
   <section id="projet" key="projet" class="container mt-5">
     <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'" class="text-center title h1">Mes réalisations</h1>
-    <div class="carousel">
+    <div class="carousel-wrapper">
+      <div class="carousel">
       <div class="arrow-btn">
         <button class="btn prev-button" :disabled="isPrevDisabled" @click="prevSlide">
           <svg v-if="isPrevDisabled" xmlns="http://www.w3.org/2000/svg" width="47" height="66" viewBox="0 0 47 66" fill="none">
@@ -23,7 +24,11 @@
           <img :src="card.image" class="card-img-top" :alt="card.title">
           <div class="card-body">
             <p class="card-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ card.text }}</p>
-            <a target="_blank" :href="card.link" class="btn" :class="theme.isDarkMode ? 'btn-dark-mode' : 'btn-light-mode navTextLight'">Go somewhere</a>
+            <div v-if="card.technologies" class="card-techs">
+              <span v-for="tech in card.technologies" :key="tech" class="tech-tag">{{ tech }}</span>
+            </div>
+            <a v-if="card.link" target="_blank" rel="noopener noreferrer" :href="card.link" class="btn" :class="theme.isDarkMode ? 'btn-dark-mode' : 'btn-light-mode navTextLight'">Voir le projet</a>
+            <span v-else class="btn btn-disabled">Projet en cours</span>
           </div>
         </div>
       </div>
@@ -39,29 +44,43 @@
           </svg>
         </button>
       </div>
+      </div>
+      <div class="carousel-indicators">
+        <button
+          v-for="(card, index) in cards"
+          :key="index"
+          class="indicator-dot"
+          :class="{ active: index === currentIndex }"
+          :aria-label="`Projet ${index + 1}`"
+          @click="currentIndex = index"
+        />
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue';
+import doulaImage from '@/assets/images/pictures/projets/doula_nathalie_02.webp';
+import placeholderImage from '@/assets/images/pictures/projets/placeholder-2.png';
 
 const props = defineProps(['theme']);
 const currentIndex = ref(0);
 const cards = ref([
   {
-    image: 'https://archeosub71.freeboxos.fr/wp-content/plugins/gutenverse/assets/img/img-placeholder.jpg',
-    title: 'Page d\'accueil personnalisé?',
-    text: 'Projet personnel de création d\'une page d\'accueil personnalisé avec heure intégré.',
-    link: 'link-lien',
+    image: doulaImage,
+    title: 'Doula Nathalie 02',
+    text: 'Site web de la doula Nathalie 02.',
+    link: 'https://www.nathalitedoula02.com/',
+    technologies: ['Vue.js', 'HTML/CSS', 'Responsive'],
   },
   {
-    image: 'front-end/src/assets/images/pictures/projets/placeholder-2.png',
+    image: placeholderImage,
     title: 'Wesh alors',
-    text: 'Projet personnel de création d\'une page d\'accueil personnalisé avec heure intégré.',
-    link: 'link-lien',
+    text: 'Projet personnel de création d\'une page d\'accueil personnalisée avec heure intégrée.',
+    link: null,
+    technologies: ['Vue.js', 'JavaScript'],
   },
-  // Ajoutez d'autres cartes ici...
 ]);
 
 const maxIndex = computed(() => cards.value.length - 1);
@@ -112,11 +131,14 @@ const prevSlide = () => {
   }
 }
 
+.carousel-wrapper {
+  margin-top: $spacing-lg;
+}
+
 .carousel {
   display: flex;
   width: 100%;
   position: relative;
-  margin-top: $spacing-lg;
   border-radius: $border-radius-xl;
   overflow: hidden;
   backdrop-filter: blur(20px);
@@ -257,6 +279,71 @@ const prevSlide = () => {
 
 .cardDark {
   background-color: rgba(51, 65, 85, 0.9);
+}
+
+.card-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  justify-content: center;
+  margin: $spacing-md 0;
+}
+
+.tech-tag {
+  padding: $spacing-xs $spacing-sm;
+  background: rgba(116, 108, 247, 0.15);
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $mediumSlateBlue;
+
+  .main-bloc-dark & {
+    background: rgba(53, 64, 253, 0.2);
+    color: $textSecondaryDark;
+  }
+}
+
+.btn-disabled {
+  opacity: 0.7;
+  cursor: default;
+  pointer-events: none;
+}
+
+.carousel-indicators {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: center;
+  padding: $spacing-lg $spacing-md;
+  width: 100%;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(116, 108, 247, 0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: all $transition-duration ease;
+
+  &:hover {
+    background: rgba(116, 108, 247, 0.3);
+  }
+
+  &.active {
+    background: $StartLightGradient;
+    border-color: $StartLightGradient;
+    transform: scale(1.2);
+  }
+
+  .main-bloc-dark & {
+    border-color: rgba(53, 64, 253, 0.5);
+
+    &.active {
+      background: $StartDarkGradient;
+      border-color: $StartDarkGradient;
+    }
+  }
 }
 
 /* arrow css */

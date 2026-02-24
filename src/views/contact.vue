@@ -8,39 +8,28 @@
         <div class="social-content">
           <div class="social-item">
             <div class="my-2 text-center">
-              <p class="h6">E-mail : florent.vieville03@gmail.com</p>
+              <p class="h6"><a :href="`mailto:${socialLinks.email}`">{{ socialLinks.email }}</a></p>
             </div>
           </div>
           <div class="social-item">
             <div class="my-2">
-              <p class="h6">Tel.  06 48 74 42 30</p>
+              <p class="h6"><a :href="`tel:${socialLinks.phone.replace(/\s/g, '')}`">{{ socialLinks.phone }}</a></p>
             </div>
           </div>
         </div>
         <div class="social-icons">
-          <div class="icon-item">
+          <a :href="socialLinks.github" target="_blank" rel="noopener noreferrer" class="icon-item icon-link">
             <div class="icon-wrapper">
-              <div class="contact-block"></div>          
-              <svg class="icon" width="60" height="60">
-                <a href="https://github.com/FlorentViel" target="_blank">
-                  <image xlink:href="../assets/images/logos/logo-reseau/github-logox32.svg" width="60" height="60" />
-                </a>
-              </svg>  
+              <i class="fab fa-github fa-2x"></i>
             </div>
-            <div>
-              <p class="h6">FlorentViel</p>
+            <p class="h6">FlorentViel</p>
+          </a>
+          <a :href="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" class="icon-item icon-link">
+            <div class="icon-wrapper">
+              <i class="fab fa-linkedin fa-2x"></i>
             </div>
-          </div>
-          <div class="icon-item">
-            <div>
-              <svg width="60" height="60">
-                <image xlink:href="../assets/images/logos/logo-reseau/LinkedIn_icon_circle.svg" width="60" height="60" />
-              </svg>        
-            </div>
-            <div>
-              <p class="h6 text-center">in/florent-vieville-38908728a</p>
-            </div>
-          </div>
+            <p class="h6 text-center">in/florent-vieville-38908728a</p>
+          </a>
         </div>
       </div>
       <form @submit="validateAndSubmit" id="contact" :class="theme.isDarkMode ? 'dark' : 'light'" class="form">
@@ -68,7 +57,7 @@
           </div>
           <div class="form-group">
             <label for="first-name">Téléphone</label>
-            <input type="text" class="form-control" name="phone" placeholder="Sélectionnez votre numéro de téléphone">
+            <input type="text" class="form-control" name="phone" placeholder="Saisissez votre numéro de téléphone">
           </div>
         </div>
         <div class="form-group">
@@ -96,24 +85,45 @@
           class="submit-button container-fluid"
           :class="[
             theme.isDarkMode ? 'backgroundDark' : 'backgroundLight',
-            { 'disabled': !acceptPolicy }
+            { 'disabled': !acceptPolicy || isLoading }
           ]"
-          :disabled="!acceptPolicy"
+          :disabled="!acceptPolicy || isLoading"
         >
-          Envoyer
+          <span v-if="!isLoading">Envoyer</span>
+          <span v-else class="loading-text">
+            <i class="fas fa-spinner fa-spin"></i> Envoi en cours...
+          </span>
         </button>
       </form>
     </div>
+    <Toast
+      :message="toastMessage"
+      :type="toastType"
+      :visible="toastVisible"
+      :theme="theme"
+    />
   </section>
 </template>
 
 <script>
+import { socialLinks } from '@/config/social';
+import Toast from '@/components/Toast.vue';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
 export default {
+  components: { Toast },
   props: ['theme'],
   data() {
     return {
+      socialLinks,
       errors: {},
       acceptPolicy: false,
+      isLoading: false,
+      toastVisible: false,
+      toastMessage: '',
+      toastType: 'success',
+      toastTimeout: null,
       formData: {
         lastName: '',
         firstName: '',
@@ -125,15 +135,23 @@ export default {
     };
   },
   methods: {
+    showToast(message, type = 'success') {
+      this.toastMessage = message;
+      this.toastType = type;
+      this.toastVisible = true;
+      if (this.toastTimeout) clearTimeout(this.toastTimeout);
+      this.toastTimeout = setTimeout(() => {
+        this.toastVisible = false;
+      }, 4000);
+    },
     async validateAndSubmit(event) {
       event.preventDefault();
       
       if (!this.acceptPolicy) {
-        alert("Veuillez accepter la politique de confidentialité");
+        this.showToast("Veuillez accepter la politique de confidentialité", 'info');
         return;
       }
 
-      // Récupération des données du formulaire
       const form = event.target;
       this.formData = {
         lastName: form.lastName.value,
@@ -144,7 +162,6 @@ export default {
         message: form.message.value
       };
 
-      // Validation basique
       if (!this.formData.lastName) {
         this.errors.lastName = "Le nom est requis";
         return;
@@ -154,28 +171,30 @@ export default {
         return;
       }
 
+      this.isLoading = true;
+      this.errors = {};
+
       try {
-        const response = await fetch('http://localhost:3001/send-email', {
+        const response = await fetch(`${API_URL}/send-email`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(this.formData)
         });
 
-        const data = await response.json(); // Récupérer la réponse JSON
+        const data = await response.json();
 
         if (response.ok) {
-          alert('Message envoyé avec succès!');
+          this.showToast('Message envoyé avec succès !');
           form.reset();
           this.acceptPolicy = false;
-          this.errors = {};
         } else {
           throw new Error(data.details || 'Erreur lors de l\'envoi');
         }
       } catch (error) {
-        console.error('Erreur détaillée:', error);
-        alert(`Une erreur est survenue: ${error.message}`);
+        console.error('Erreur:', error);
+        this.showToast(error.message || 'Une erreur est survenue. Vérifiez que l\'API est démarrée.', 'error');
+      } finally {
+        this.isLoading = false;
       }
     }
   }
@@ -513,6 +532,36 @@ export default {
     color: $error;
     font-size: 0.875rem;
     margin-top: $spacing-xs;
+  }
+
+  .loading-text {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  .icon-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all $transition-duration ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(116, 108, 247, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .icon-wrapper {
+      color: $StartLightGradient;
+      .main-bloc-dark & { color: $StartDarkGradient; }
+    }
   }
 
   .container {

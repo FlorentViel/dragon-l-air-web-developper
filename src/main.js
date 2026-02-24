@@ -11,10 +11,10 @@ import siteMetrics from './plugins/site-metrics';
 // Configuration Font Awesome
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { faArrowLeft, faArrowRight, faArrowDown } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight, faArrowDown, faUser, faBriefcase, faCode, faHeart, faStar } from '@fortawesome/free-solid-svg-icons';
 
 // Ajout des icônes à la bibliothèque
-library.add(faArrowLeft, faArrowRight, faArrowDown);
+library.add(faArrowLeft, faArrowRight, faArrowDown, faUser, faBriefcase, faCode, faHeart, faStar);
 
 const app = createApp(App);
 const head = createHead();

@@ -9,7 +9,7 @@ export const serviceData = [
       'Design responsive et moderne',
       'Optimisation des performances',
       'Interface utilisateur intuitive',
-      'Compatibilité tous navigateurs',
+      'Compatibilité avec tous les navigateurs',
       'Intégration de contenu dynamique'
     ]
   },

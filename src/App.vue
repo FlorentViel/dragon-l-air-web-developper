@@ -1,5 +1,7 @@
 <template>
   <div id="#main-page" class="main-bloc">
+    <ScrollProgress :theme="theme" />
+    <BackToTop :theme="theme" />
     <div :class="[
       theme.isDarkMode ? 'dark-mode' : 'light-mode',
       'screen'
@@ -22,6 +24,8 @@ import { ref, reactive, watch, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import NavBar from '@/views/navBar.vue';
 import Footer from '@/views/footer.vue';
+import ScrollProgress from '@/components/ScrollProgress.vue';
+import BackToTop from '@/components/BackToTop.vue';
 
 // Homepage
 
@@ -41,17 +45,16 @@ const theme = reactive({
 
 const tabs = [
   { title: 'Accueil', route: 'home' },
-  { title: 'A propos de moi', route: 'aboutMe' },
+  { title: 'À propos de moi', route: 'aboutMe' },
   { title: 'Mes services', route: 'service' },
-          { title: 'Mes réalisations', route: 'projet' },
+  { title: 'Mes réalisations', route: 'projet' },
   { title: 'Contact', route: 'contact' },
-  // Ajoutez autant d'onglets que vous le souhaitez
 ];
 
 function changeSection(newSectionName) {
   selectedSection.value = newSectionName; // Mettez à jour la section sélectionnée
   const baseTitle = 'Dragon\'s l\'Air Web Developer ';
-  const newTitle = newSectionName === 'A propos' ? baseTitle : `${baseTitle} - ${newSectionName}`;
+  const newTitle = newSectionName === 'Accueil' ? baseTitle : `${baseTitle} - ${newSectionName}`;
   document.title = newTitle; // Mettez à jour le titre de la page
 }
 

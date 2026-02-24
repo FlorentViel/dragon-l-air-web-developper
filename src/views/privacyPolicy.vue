@@ -6,8 +6,8 @@
     <div :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="my-5 text-center lh-lg lh-sm p-3 w-75 m-auto">
       <p>1 - Aucune donnée ne sera recueillie à des fins commerciales ou destinée à la revente.</p>
       <p>2 - Les données stockées sont uniquement celles envoyées par le formulaire de contact. En cochant la case pour se soumettre au formulaire, vous consentez explicitement à ce que les données soient collectées et traitées.</p>
-      <p>3 - Vous avez le droit à l'effacement (droit à être oublié). À la demande, vous pouvez me demander de supprimer l'ensemble de vos données. Vous pouvez me contacter par e-mail pour faire votre demande d'effacement.</p>
-      <p>4 - Les données ont pour but de pouvoir vous répondre à vos demandes et pouvoir vous recontacter si besoin. Seuls un nom et une adresse e-mail sont obligatoires pour recevoir une réponse. Cependant, le droit à l'effacement est applicable à votre demande pour ces données également.</p>
+      <p>3 - Vous avez le droit à l'effacement (droit à l'oubli). Sur demande, vous pouvez me demander de supprimer l'ensemble de vos données. Vous pouvez me contacter par e-mail pour faire votre demande d'effacement.</p>
+      <p>4 - Les données ont pour but de répondre à vos demandes et de pouvoir vous recontacter si besoin. Seuls un nom et une adresse e-mail sont obligatoires pour recevoir une réponse. Cependant, le droit à l'effacement est applicable à votre demande pour ces données également.</p>
     </div>
   </section>
 </template>

@@ -1,28 +1,43 @@
 <template>
   <footer id="footerBar" :class="theme.isDarkMode ? 'nav-dark' : 'nav-light'">
-    <div class="centered">
-      <span class="style-text">
-        <router-link :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'" to="/privacyPolicy">Politique de confidentialité</router-link>
-      </span>
-    </div>
-    <div class="text-end centered">
-      <span class="style-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
-        &copy; Florent Vieville
-      </span>
-      <span class="style-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">2023</span>
-      <br>
-      <span class="style-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">Tous droits réservés</span>
+    <div class="footer-content">
+      <div class="footer-left">
+        <span class="style-text">
+          <router-link :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'" to="/privacyPolicy">Politique de confidentialité</router-link>
+        </span>
+        <div class="footer-social">
+          <a :href="socialLinks.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="footer-social-link">
+            <i class="fab fa-github"></i>
+          </a>
+          <a :href="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-link">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a :href="`mailto:${socialLinks.email}`" aria-label="Email" class="footer-social-link">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span class="style-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          &copy; Florent Vieville {{ currentYear }}
+        </span>
+        <span class="style-text" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">Tous droits réservés</span>
+      </div>
     </div>
   </footer>
 </template>
 
 <script>
+import { socialLinks } from '@/config/social';
+
 export default {
   props: ['theme'],
-  methods: {
-    toggleThemeAndEmit() {
-      this.theme.toggleTheme();
-      this.$emit('toggleTheme');
+  data() {
+    return { socialLinks };
+  },
+  computed: {
+    currentYear() {
+      return new Date().getFullYear();
     },
   },
 };
@@ -38,22 +53,8 @@ export default {
   background-size: 100vw;
   position: relative;
   padding: $spacing-lg $spacing-xl;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
   transition: background-color 0.3s ease;
   margin: 0 auto;
-  
-  @media (max-width: $breakpoint-lg) {
-    padding: $spacing-md $spacing-lg;
-  }
-  
-  @media (max-width: $breakpoint-md) {
-    padding: $spacing-sm $spacing-md;
-    flex-direction: column;
-    gap: $spacing-md;
-  }
 
   &.nav-dark {
     background-color: $bgDark1;
@@ -61,6 +62,74 @@ export default {
 
   &.nav-light {
     background-color: $bgLight1;
+  }
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  align-items: flex-start;
+
+  @media (max-width: $breakpoint-md) {
+    align-items: center;
+  }
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $spacing-xs;
+
+  @media (max-width: $breakpoint-md) {
+    align-items: center;
+  }
+}
+
+.footer-social {
+  display: flex;
+  gap: $spacing-md;
+
+  .footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(116, 108, 247, 0.15);
+    color: $textSecondaryLight;
+    transition: all $transition-duration ease;
+
+    &:hover {
+      background: rgba(116, 108, 247, 0.3);
+      color: $StartLightGradient;
+      transform: translateY(-2px);
+    }
+
+    .nav-dark & {
+      background: rgba(53, 64, 253, 0.15);
+      color: $textSecondaryDark;
+
+      &:hover {
+        background: rgba(53, 64, 253, 0.3);
+        color: $StartDarkGradient;
+      }
+    }
   }
 }
 

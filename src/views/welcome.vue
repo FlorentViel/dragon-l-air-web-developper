@@ -1,30 +1,90 @@
 <template>
-  <section id="welcome" class="section">
+  <section id="welcome" class="section hero-section">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-particles"></div>
+      <div class="hero-grid"></div>
+    </div>
     <div class="content-block">
-              <div
-          id="content"
-          class="content-body"
-          :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'"
-          ref="content"
-        >
-        <div class="content-header">
-          <h1
-            :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'"
-            class="content-title animate-text title"
-            :style="{ '--delay': '0.3s' }"
+      <div
+        id="content"
+        class="hero-card"
+        :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'"
+        ref="content"
+      >
+        <div class="hero-left">
+          <div class="content-header">
+            <h1
+              :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'"
+              class="content-title animate-text"
+              :style="{ '--delay': '0.3s' }"
+            >
+              Dragon's Lair
+            </h1>
+            <h2
+              :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'"
+              class="content-subtitle animate-text"
+              :style="{ '--delay': '0.5s' }"
+            >
+              Web Developer
+            </h2>
+          </div>
+          
+          <p
+            :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'"
+            class="animate-text text-style"
+            :style="{ '--delay': '0.6s' }"
           >
-            Dragon's Lair
-          </h1>
-          <h2
-            :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'"
-            class="content-subtitle animate-text"
-            :style="{ '--delay': '0.5s' }"
+            Passionné par le web avec une expertise en
+            <strong class="highlight">front-end</strong> et
+            <strong class="highlight">back-end</strong>.
+          </p>
+
+          <p
+            :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'"
+            class="animate-text text-description"
+            :style="{ '--delay': '0.7s' }"
           >
-            Web Developer
-          </h2>
+            Je crée des expériences web modernes et performantes, en combinant créativité et technologies de pointe pour donner vie à vos projets digitaux.
+          </p>
+
+          <div class="quote-container animate-text" :style="{ '--delay': '0.8s' }">
+            <blockquote class="quote">
+              <span class="quote-mark">"</span>
+              La technologie est au service de la créativité, et chaque projet est une nouvelle aventure.
+              <span class="quote-mark">"</span>
+            </blockquote>
+          </div>
+          
+          <div class="button-container animate-text" :style="{ '--delay': '0.9s' }">
+            <Button :to="{ name: 'contact' }" :theme="theme" size="lg" variant="primary">
+              Discutons de votre projet
+            </Button>
+            <div class="cta-secondary">
+              <Button :to="{ name: 'aboutMe' }" :theme="theme" size="md" variant="outline">
+                À propos
+              </Button>
+              <Button :to="{ name: 'service' }" :theme="theme" size="md" variant="outline">
+                Services
+              </Button>
+            </div>
+          </div>
+
+          <div class="social-links animate-text" :style="{ '--delay': '1s' }">
+            <div class="social-icons">
+              <a :href="socialLinks.github" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a :href="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <button @click="copyEmail" class="social-link email-copy-btn" :class="{ 'copied': emailCopied }" aria-label="Copier l'email">
+                <i :class="emailCopied ? 'fas fa-check' : 'fas fa-envelope'"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="profile-picture-container animate-text" :style="{ '--delay': '0.6s' }">
+        <div class="hero-right animate-text" :style="{ '--delay': '0.5s' }">
           <div class="profile-picture-wrapper">
             <img
               id="profil_picture"
@@ -36,67 +96,11 @@
             <div class="profile-picture-glow"></div>
           </div>
         </div>
-        
-        <p
-          :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'"
-          class="animate-text text-style"
-          :style="{ '--delay': '0.7s' }"
-        >
-          Passionné par le web avec une expertise en
-          <strong class="highlight">front-end</strong> et
-          <strong class="highlight">back-end</strong>.
-        </p>
-
-        <p
-          :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'"
-          class="animate-text text-description"
-          :style="{ '--delay': '0.8s' }"
-        >
-          Je crée des expériences web modernes et performantes, en combinant créativité et technologies de pointe pour donner vie à vos projets digitaux.
-        </p>
-
-        <div class="quote-container animate-text" :style="{ '--delay': '0.9s' }">
-          <blockquote class="quote">
-            "La technologie est au service de la créativité, et chaque projet est une nouvelle aventure."
-          </blockquote>
-        </div>
-        
-        <div class="button-container">
-          <div class="animate-text" :style="{ '--delay': '1.0s' }">
-            <Button :to="{ name: 'aboutMe' }" :theme="theme" size="lg" variant="primary">
-              À propos de moi
-            </Button>
-          </div>
-          <div class="animate-text" :style="{ '--delay': '1.1s' }">
-            <Button :to="{ name: 'service' }" :theme="theme" size="lg" variant="outline">
-              Mes services
-            </Button>
-          </div>
-          <div class="animate-text" :style="{ '--delay': '1.2s' }">
-            <Button :to="{ name: 'contact' }" :theme="theme" size="lg" variant="secondary">
-              Me contacter
-            </Button>
-          </div>
-        </div>
-
-        <div class="social-links animate-text" :style="{ '--delay': '1.3s' }">
-          <h3 class="social-title">Retrouvez-moi sur</h3>
-          <div class="social-icons">
-            <a href="https://github.com/votre-username" target="_blank" rel="noopener" class="social-link">
-              <i class="fab fa-github"></i>
-              <span>GitHub</span>
-            </a>
-            <a href="https://linkedin.com/in/votre-profil" target="_blank" rel="noopener" class="social-link">
-              <i class="fab fa-linkedin"></i>
-              <span>LinkedIn</span>
-            </a>
-            <button @click="copyEmail" class="social-link email-copy-btn" :class="{ 'copied': emailCopied }">
-              <i :class="emailCopied ? 'fas fa-check' : 'fas fa-envelope'"></i>
-              <span>{{ emailCopied ? 'Copié !' : 'Email' }}</span>
-            </button>
-          </div>
-        </div>
       </div>
+    </div>
+    <div class="sections-wrapper">
+      <Testimonials :theme="theme" />
+      <FAQ :theme="theme" />
     </div>
   </section>
 </template>
@@ -105,7 +109,10 @@
 import { ref, onMounted } from 'vue';
 import { useHead } from '@vueuse/head';
 import { images } from '@/config/images';
+import { socialLinks } from '@/config/social';
 import Button from '@/components/Button.vue';
+import Testimonials from '@/components/Testimonials.vue';
+import FAQ from '@/components/FAQ.vue';
 
 const props = defineProps(['theme', 'selectedSection']);
 const content = ref(null);
@@ -146,7 +153,7 @@ useHead({
 
 const copyEmail = async () => {
   try {
-    await navigator.clipboard.writeText('florent.vieville03@gmail.com');
+    await navigator.clipboard.writeText(socialLinks.email);
     emailCopied.value = true;
     
     // Reset après 2 secondes
@@ -156,7 +163,7 @@ const copyEmail = async () => {
   } catch (err) {
     // Fallback pour les navigateurs plus anciens
     const textArea = document.createElement('textarea');
-    textArea.value = 'florent.vieville03@gmail.com';
+    textArea.value = socialLinks.email;
     document.body.appendChild(textArea);
     textArea.select();
     document.execCommand('copy');
@@ -193,6 +200,47 @@ onMounted(() => {
   }
 }
 
+/* Hero background - effet parallax */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(116, 108, 247, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+  animation: parallaxFloat 20s ease-in-out infinite;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(116, 108, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 108, 247, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.5;
+}
+
+.dark-mode .hero-particles {
+  background-image: radial-gradient(circle at 20% 80%, rgba(116, 108, 247, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 40%);
+}
+
+@keyframes parallaxFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2%, 2%); }
+}
+
 /* Welcome section */
 #welcome {
   padding: $spacing-xl 0;
@@ -212,38 +260,127 @@ onMounted(() => {
   }
 }
 
-/* Styles maintenant gérés par .content-block dans _utils.scss */
-
-/* Profile picture */
-.profile-picture-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.content-block {
   position: relative;
-  z-index: 3;
-  margin: $spacing-xl 0;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-xl;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 0 $spacing-md;
+  }
 }
 
+/* Hero card - bloc unifié gauche/droite */
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3xl;
+  padding: $spacing-3xl;
+  border-radius: $border-radius-xl;
+  backdrop-filter: blur(20px);
+  box-shadow: $shadowHeavy;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  /* Bordure via ::before (gradient) - pas de border solide pour éviter doublon */
+  border: none;
+
+  /* ::before = bordure gradient (remplace border-color) */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $border-radius-xl;
+    padding: 2px;
+    background: $gradientLightPrimary;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .main-bloc-light & {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .main-bloc-dark & {
+    background: rgba(30, 41, 59, 0.92);
+
+    &::before {
+      background: $gradientDarkPrimary;
+    }
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    flex-direction: column;
+    gap: $spacing-2xl;
+    min-height: auto;
+    padding: $spacing-2xl;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-xl;
+    gap: $spacing-xl;
+  }
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $breakpoint-lg) {
+    text-align: center;
+    order: 1;
+  }
+}
+
+.hero-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $breakpoint-lg) {
+    order: 0;
+  }
+}
+
+/* Profile picture */
 .profile-picture-wrapper {
   position: relative;
+  flex-shrink: 0;
   border-radius: 50%;
   padding: 8px;
+  transition: all $transition-duration ease;
+}
+
+.main-bloc-light .profile-picture-wrapper {
   background: $gradientLightPrimary;
   box-shadow: $shadowGlow;
-  transition: all $transition-duration ease;
   
   &:hover {
     transform: translateY(-8px);
     box-shadow: $shadowGlow, 0 20px 40px rgba(116, 108, 247, 0.3);
   }
+}
+
+.main-bloc-dark .profile-picture-wrapper {
+  background: $gradientDarkPrimary;
+  box-shadow: $shadowGlowDark;
   
-  .dark-mode & {
-    background: $gradientDarkPrimary;
-    box-shadow: $shadowGlowDark;
-    
-    &:hover {
-      box-shadow: $shadowGlowDark, 0 20px 40px rgba(53, 64, 253, 0.4);
-    }
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadowGlowDark, 0 20px 40px rgba(53, 64, 253, 0.4);
   }
 }
 
@@ -282,16 +419,19 @@ onMounted(() => {
   right: -20px;
   bottom: -20px;
   border-radius: 50%;
-  background: $gradientLightPrimary;
-  opacity: 0.15;
   filter: blur(30px);
   z-index: -1;
   animation: pulse 4s ease-in-out infinite;
-  
-  .dark-mode & {
-    background: $gradientDarkPrimary;
-    opacity: 0.25;
-  }
+}
+
+.main-bloc-light .profile-picture-glow {
+  background: $gradientLightPrimary;
+  opacity: 0.15;
+}
+
+.main-bloc-dark .profile-picture-glow {
+  background: $gradientDarkPrimary;
+  opacity: 0.25;
 }
 
 @keyframes pulse {
@@ -305,182 +445,192 @@ onMounted(() => {
   }
 }
 
-/* Styles de contenu spécifiques à Welcome */
-.content-body {
-  gap: $spacing-2xl;
-}
-
 .content-header {
-  margin-bottom: $spacing-xl;
+  margin-bottom: $spacing-lg;
 }
 
 .content-title {
-  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 900;
-  margin-bottom: $spacing-md;
+  margin-bottom: $spacing-sm;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.h1-light.content-title {
   background: $gradientLightPrimary;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  
-  .dark-mode & {
-    background: $gradientDarkPrimary;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+}
+
+.h1-dark.content-title {
+  background: $gradientDarkPrimary;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .content-subtitle {
   font-size: clamp(1.75rem, 4.5vw, 3rem);
   font-weight: 600;
-  color: $textSecondaryLight;
   margin-bottom: $spacing-lg;
   line-height: 1.2;
-  
-  .dark-mode & {
-    color: $textSecondaryDark;
-  }
+}
+
+.h2-light.content-subtitle {
+  color: $textSecondaryLight;
+}
+
+.h2-dark.content-subtitle {
+  color: $textSecondaryDark;
 }
 
 .text-style {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  color: $textSecondaryLight;
-  max-width: 100%;
-  margin-bottom: $spacing-xl;
-  
-  .dark-mode & {
-    color: $textSecondaryDark;
-  }
-  
-  @media (max-width: $breakpoint-md) {
-    font-size: 1.125rem;
-    line-height: 1.7;
-  }
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin-bottom: $spacing-md;
 }
 
 .text-description {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: $textSecondaryLight;
-  max-width: 100%;
+  font-size: 1rem;
+  line-height: 1.65;
   margin-bottom: $spacing-lg;
-  
-  .dark-mode & {
-    color: $textSecondaryDark;
-  }
+  opacity: 0.95;
+}
+
+/* Couleurs texte - light/dark via classes dynamiques */
+.main-bloc-light .text-color-light.text-style,
+.main-bloc-light .text-color-light.text-description {
+  color: $textPrimaryLight;
+}
+
+.main-bloc-dark .text-color-dark.text-style,
+.main-bloc-dark .text-color-dark.text-description {
+  color: $textPrimaryDark;
 }
 
 .quote-container {
-  margin: $spacing-lg 0 $spacing-xl 0;
+  margin: $spacing-lg 0;
   padding: $spacing-lg;
   border-left: 4px solid $StartLightGradient;
-  background: rgba(116, 108, 247, 0.05);
-  border-radius: $border-radius;
-  transition: all $transition-duration ease;
-  
-  .dark-mode & {
-    border-left: 4px solid $StartDarkGradient;
-    background: rgba(53, 64, 253, 0.1);
-  }
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: $shadowLight;
-  }
+  background: rgba(116, 108, 247, 0.06);
+  border-radius: 0 $border-radius $border-radius 0;
+}
+
+.main-bloc-dark .quote-container {
+  border-left-color: $StartDarkGradient;
+  background: rgba(53, 64, 253, 0.08);
 }
 
 .quote {
   font-style: italic;
-  font-size: 1.125rem;
-  color: $textSecondaryLight;
+  font-size: 1.0625rem;
+  font-weight: 500;
   line-height: 1.6;
   margin: 0;
-  
-  .dark-mode & {
-    color: $textSecondaryDark;
-  }
+}
+
+.main-bloc-light .quote {
+  color: $textParagraph;
+}
+
+.main-bloc-dark .quote {
+  color: $textParagraphDark;
+}
+
+.quote-mark {
+  font-size: 1.5rem;
+  font-weight: 700;
+  opacity: 0.5;
 }
 
 .highlight {
-  color: $StartLightGradient;
   font-weight: 700;
-  
-  .dark-mode & {
-    color: $StartDarkGradient;
-  }
+}
+
+.main-bloc-light .highlight {
+  color: $StartLightGradient;
+}
+
+.main-bloc-dark .highlight {
+  color: $StartDarkGradient;
 }
 
 /* Button container */
 .button-container {
   display: flex;
-  gap: $spacing-lg;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  .cta-secondary {
+    display: flex;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
   
-  @media (max-width: $breakpoint-md) {
-    flex-direction: column;
+  @media (max-width: $breakpoint-lg) {
     align-items: center;
-    width: 100%;
+    
+    .cta-secondary {
+      justify-content: center;
+    }
   }
 }
 
 /* Social links */
 .social-links {
-  margin-top: $spacing-xl;
-  text-align: center;
-}
-
-.social-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: $textSecondaryLight;
-  margin-bottom: $spacing-md;
-  
-  .dark-mode & {
-    color: $textSecondaryDark;
-  }
+  margin-top: $spacing-md;
 }
 
 .social-icons {
   display: flex;
-  gap: $spacing-lg;
-  justify-content: center;
+  gap: $spacing-md;
   flex-wrap: wrap;
+  
+  @media (max-width: $breakpoint-lg) {
+    justify-content: center;
+  }
 }
 
 .social-link {
   display: flex;
   align-items: center;
-  gap: $spacing-sm;
-  padding: $spacing-sm $spacing-md;
-  color: $textSecondaryLight;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
   border-radius: $border-radius;
   transition: all $transition-duration ease;
-  background: rgba(116, 108, 247, 0.05);
-  border: 1px solid rgba(116, 108, 247, 0.1);
+}
+
+.main-bloc-light .social-link {
+  color: $textSecondaryLight;
+  background: rgba(116, 108, 247, 0.08);
+  border: 1px solid rgba(116, 108, 247, 0.2);
   
   &:hover {
     color: $StartLightGradient;
-    background: rgba(116, 108, 247, 0.1);
+    background: rgba(116, 108, 247, 0.15);
+    border-color: rgba(116, 108, 247, 0.35);
     transform: translateY(-2px);
     box-shadow: $shadowLight;
   }
+}
+
+.main-bloc-dark .social-link {
+  color: $textSecondaryDark;
+  background: rgba(53, 64, 253, 0.08);
+  border: 1px solid rgba(53, 64, 253, 0.25);
   
-  .dark-mode & {
-    color: $textSecondaryDark;
-    background: rgba(53, 64, 253, 0.05);
-    border-color: rgba(53, 64, 253, 0.2);
-    
-    &:hover {
-      color: $StartDarkGradient;
-      background: rgba(53, 64, 253, 0.1);
-    }
+  &:hover {
+    color: $StartDarkGradient;
+    background: rgba(53, 64, 253, 0.15);
+    border-color: rgba(53, 64, 253, 0.5);
+    transform: translateY(-2px);
+    box-shadow: $shadowLight;
   }
 }
 
@@ -492,40 +642,90 @@ onMounted(() => {
 .email-copy-btn {
   cursor: pointer;
   border: none;
-  background: rgba(116, 108, 247, 0.05);
-  border: 1px solid rgba(116, 108, 247, 0.1);
   transition: all $transition-duration ease;
+}
+
+.main-bloc-light .email-copy-btn {
+  color: $textSecondaryLight;
+  background: rgba(116, 108, 247, 0.08);
+  border: 1px solid rgba(116, 108, 247, 0.2);
   
   &:hover {
     color: $StartLightGradient;
-    background: rgba(116, 108, 247, 0.1);
+    background: rgba(116, 108, 247, 0.15);
     transform: translateY(-2px);
     box-shadow: $shadowLight;
   }
   
   &.copied {
-    color: #10b981;
-    background: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.2);
-    transform: translateY(-2px);
+    color: $success;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
   }
+}
+
+.main-bloc-dark .email-copy-btn {
+  color: $textSecondaryDark;
+  background: rgba(53, 64, 253, 0.08);
+  border: 1px solid rgba(53, 64, 253, 0.25);
   
-  .dark-mode & {
-    color: $textSecondaryDark;
-    background: rgba(53, 64, 253, 0.05);
-    border-color: rgba(53, 64, 253, 0.2);
-    
-    &:hover {
-      color: $StartDarkGradient;
-      background: rgba(53, 64, 253, 0.1);
-    }
-    
-    &.copied {
-      color: #34d399;
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.2);
-    }
+  &:hover {
+    color: $StartDarkGradient;
+    background: rgba(53, 64, 253, 0.15);
+    transform: translateY(-2px);
+    box-shadow: $shadowLight;
+  }
+  
+  &.copied {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+}
+
+/* Sections Témoignages + FAQ - continuité visuelle avec le hero */
+.sections-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: $spacing-2xl auto 0;
+  padding: $spacing-2xl $spacing-xl;
+  position: relative;
+  z-index: 1;
+  border-radius: $border-radius-xl;
+  backdrop-filter: blur(20px);
+  box-shadow: $shadowLight;
+  overflow: hidden;
+  border: none;
+  background: rgba(255, 255, 255, 0.6);
+
+  /* ::before = bordure gradient (comme hero-card) */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $border-radius-xl;
+    padding: 2px;
+    background: $gradientLightPrimary;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-xl $spacing-md;
+    margin-top: $spacing-xl;
+  }
+}
+
+.dark-mode .sections-wrapper {
+  background: rgba(30, 41, 59, 0.5);
+
+  &::before {
+    background: $gradientDarkPrimary;
   }
 }
 

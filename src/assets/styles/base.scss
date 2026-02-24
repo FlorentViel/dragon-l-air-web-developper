@@ -38,6 +38,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: $font-family;
   font-weight: 700;
   color: $textPrimaryLight;
+  margin-top: 0;
   margin-bottom: $spacing-md;
 
   .backgroundDark &,
@@ -59,6 +60,8 @@ h2, h3, h4, h5, h6 {
 h1 {
   color: $mediumSlateBlue !important;
   font-weight: 700;
+  margin-bottom: $spacing-lg;
+  
   .backgroundDark &,
   .main-bloc-dark & {
     color: $textPrimaryDark !important;
@@ -68,6 +71,8 @@ h1 {
 h2 {
   color: $vividSkyBlue !important;
   font-weight: 600;
+  margin-bottom: $spacing-md;
+  
   .backgroundDark &,
   .main-bloc-dark & {
     color: $textSecondaryDark !important;
@@ -77,6 +82,8 @@ h2 {
 h3 {
   color: $vividSkyBlue !important;
   font-weight: 600;
+  margin-bottom: $spacing-sm;
+  
   .backgroundDark &,
   .main-bloc-dark & {
     color: $textSecondaryDark !important;
@@ -86,10 +93,18 @@ h3 {
 p, label, span, li, a {
   font-family: $font-family;
   color: $textParagraph;
+  margin-bottom: $spacing-sm;
+  line-height: 1.6;
+  
   .backgroundDark &,
   .main-bloc-dark & {
     color: $textParagraphDark;
   }
+}
+
+p {
+  margin-bottom: $spacing-md;
+  line-height: 1.7;
 }
 
 a {
