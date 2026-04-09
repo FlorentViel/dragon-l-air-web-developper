@@ -76,8 +76,8 @@ const cards = ref([
   },
   {
     image: placeholderImage,
-    title: 'Wesh alors',
-    text: 'Projet personnel de création d\'une page d\'accueil personnalisée avec heure intégrée.',
+    title: 'Projet en cours',
+    text: 'Projet en cours de finalisation. Détails à venir.',
     link: null,
     technologies: ['Vue.js', 'JavaScript'],
   },
