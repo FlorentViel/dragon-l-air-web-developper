@@ -1,6 +1,6 @@
 <template>
   <section class="carousel-container">
-    <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'" class="carousel-title">Mes Services</h1>
+    <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'" class="carousel-title">Mes services</h1>
     <div class="carousel">
       <button @click="prevSlide" class="carousel-button prev" :class="theme.isDarkMode ? 'button-dark' : 'button-light'">
         <svg :class="theme.isDarkMode ? 'arrow-dark' : 'arrow-light'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -84,9 +84,16 @@ onUnmounted(() => {
 .carousel-container {
   @include flex-center;
   flex-direction: column;
-  width: 100%;
-  max-width: 800px;
+  width: 90vw;
   margin: 0 auto;
+  
+  @media (max-width: $breakpoint-lg) {
+    width: 95vw;
+  }
+  
+  @media (max-width: $breakpoint-md) {
+    width: 98vw;
+  }
 }
 
 .carousel-title {

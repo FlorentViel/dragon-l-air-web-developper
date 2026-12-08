@@ -69,6 +69,9 @@
         </li>
       </ol>
     </section>
+
+    <Testimonials :theme="theme" />
+    <FAQ :theme="theme" />
   </div>
 </template>
 
@@ -76,6 +79,8 @@
 import { images } from '@/config/images';
 import { serviceData } from '@/data/services';
 import Button from '@/components/Button.vue';
+import Testimonials from '@/components/Testimonials.vue';
+import FAQ from '@/components/FAQ.vue';
 
 defineProps(['theme']);
 

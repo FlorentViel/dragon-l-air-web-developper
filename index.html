@@ -2,12 +2,23 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" href="/favicon-light.png" id="favicon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dragon's Lair Web Developer | Florent Vieville</title>
     <meta name="description" content="Florent Vieville, développeur web freelance. Sites vitrines, e-commerce, référencement naturel et maintenance.">
     <link rel="canonical" href="https://www.thedragonslairwebdeveloper.com/">
     <meta name="google-site-verification" content="_81KzJvCcqllj7Ac0ujZT1VcUxCrg80r8GLSAldEdwE">
+    <script>
+      (function () {
+        var favicon = document.getElementById('favicon');
+        if (!favicon) return;
+        var storedTheme = localStorage.getItem('theme');
+        var isDarkMode = storedTheme
+          ? storedTheme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        favicon.href = isDarkMode ? '/favicon-dark.png' : '/favicon-light.png';
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

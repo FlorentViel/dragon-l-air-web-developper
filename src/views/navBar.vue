@@ -20,9 +20,12 @@
       aria-controls="site-nav"
       @click="isOpen = !isOpen"
     >
-      <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
-      <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
-      <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
+      <CloseIcon v-if="isOpen" :theme="theme" />
+      <template v-else>
+        <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
+        <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
+        <span :class="theme.isDarkMode ? 'bar-dark' : 'bar-light'"></span>
+      </template>
     </button>
 
     <nav id="site-nav" :class="{ open: isOpen }">
@@ -50,6 +53,7 @@ import { useRoute } from 'vue-router';
 import { images } from '@/config/images';
 import { navigation } from '@/data/site';
 import ToggleDarkMode from '@/components/NavBar/ToggleDarkMode.vue';
+import CloseIcon from '@/components/NavBar/CloseIcon.vue';
 
 defineProps(['theme']);
 
@@ -145,6 +149,7 @@ nav {
   border: 0;
   background: transparent;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 5px;
   cursor: pointer;

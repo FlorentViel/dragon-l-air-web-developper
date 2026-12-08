@@ -3,7 +3,7 @@
     <header class="page-intro">
       <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">Projets</h1>
       <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
-        Quelques réalisations personnelles. Cette page s'enrichira au fil des sites livrés.
+        Sites livrés et projets personnels.
       </p>
     </header>
 
@@ -17,8 +17,17 @@
         <img :src="project.image" :alt="project.title" />
         <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">{{ project.title }}</h2>
         <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ project.text }}</p>
+        <a
+          v-if="project.href"
+          :href="project.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'"
+        >
+          Voir le projet
+        </a>
         <router-link
-          v-if="project.to"
+          v-else-if="project.to"
           :to="project.to"
           :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'"
         >
@@ -32,10 +41,23 @@
 <script setup>
 import homePreview from '@/assets/images/pictures/image-Page-Accueil.webp';
 import sitePreview from '@/assets/images/pictures/site_vitrine.png';
+import doulaImage from '@/assets/images/pictures/projets/doula_nathalie_02.webp';
+import placeholderImage from '@/assets/images/pictures/projets/placeholder-2.png';
 
 defineProps(['theme']);
 
 const projects = [
+  {
+    title: 'Doula Nathalie',
+    text: 'Site vitrine de Nathalie, doula : présentation de son accompagnement, adapté au mobile.',
+    image: doulaImage,
+    href: 'https://www.nathalitedoula02.com/',
+  },
+  {
+    title: 'Projet en cours',
+    text: 'Projet en cours de finalisation. Les détails arriveront une fois le site en ligne.',
+    image: placeholderImage,
+  },
   {
     title: "Page d'accueil personnalisée",
     text: "Projet personnel : une page d'accueil avec l'heure intégrée, pensée comme un écran de démarrage.",

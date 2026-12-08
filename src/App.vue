@@ -1,5 +1,7 @@
 <template>
   <div class="site" :class="theme.isDarkMode ? 'is-dark' : 'is-light'">
+    <ScrollProgress :theme="theme" />
+    <BackToTop :theme="theme" />
     <ContactTopBar :theme="theme" />
     <NavBar :theme="theme" />
     <main>
@@ -18,6 +20,8 @@ import { reactive, ref, watch } from 'vue';
 import ContactTopBar from '@/views/contact-top-bar.vue';
 import NavBar from '@/views/navBar.vue';
 import Footer from '@/views/footer.vue';
+import ScrollProgress from '@/components/ScrollProgress.vue';
+import BackToTop from '@/components/BackToTop.vue';
 import { images } from '@/config/images';
 import { usePageSeo } from '@/composables/usePageSeo';
 
@@ -40,6 +44,11 @@ function applyTheme(dark) {
   document.body.style.backgroundImage = `url(${image})`;
   document.documentElement.classList.toggle('dark', dark);
   localStorage.setItem('theme', dark ? 'dark' : 'light');
+
+  const favicon = document.getElementById('favicon');
+  if (favicon) {
+    favicon.href = dark ? '/favicon-dark.png' : '/favicon-light.png';
+  }
 }
 
 watch(isDarkMode, applyTheme, { immediate: true });
