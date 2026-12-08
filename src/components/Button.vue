@@ -38,7 +38,8 @@ const props = defineProps({
   border: 1px solid $borderDark;
   transition: .5s ease;
   border-radius: 8px;
-  padding: 10px 20px;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9rem;
 } 
 
 .btn-light-mode {
@@ -47,7 +48,8 @@ const props = defineProps({
   border: 1px solid $StartLightGradient;
   transition: .5s ease;
   border-radius: 8px;
-  padding: 10px 20px;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9rem;
 }
 
 .btn-dark-mode:hover,

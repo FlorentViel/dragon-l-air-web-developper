@@ -1,149 +1,99 @@
 <template>
-  <section id="service" key="service" class="service-container">
-    <div class="service-content" :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'">
-
-      <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'" class="service-title">Mes services</h1>
-
-
-      <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="service-description">
-        En tant que développeur web passionné, je propose une gamme complète de services pour répondre à vos besoins numériques. De la conception de sites vitrines élégants à la création de boutiques en ligne performantes, je m'engage à fournir des solutions sur mesure qui reflètent votre vision et atteignent vos objectifs commerciaux.
+  <section>
+    <header class="page-intro">
+      <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">Services</h1>
+      <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+        De la vitrine à la boutique en ligne, je construis des sites sur mesure et je peux les faire vivre ensuite :
+        visibilité, mises à jour et support.
       </p>
-      <div class="service-cards">
-        <router-link :to="{ name: 'ServiceDetail', params: { id: 'site-vitrine' }}" class="service-card" :class="theme.isDarkMode ? 'card-style-dark' : 'card-style-light'">
-          <img :class="theme.isDarkMode ? 'img-size-dark' : 'img-size-light'" src="./../assets/images/pictures/site_vitrine.png" class="card-image" alt="Site internet">
-          <div class="card-body">
-            <h3 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="card-title">Création de site internet</h3>
-            <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="card-text">Je conçois des sites web modernes, responsives et optimisés pour tous les appareils, en mettant l'accent sur l'expérience utilisateur et le design attractif.</p>
-          </div>                
+    </header>
+
+    <div class="cards">
+      <article
+        v-for="service in serviceData"
+        :key="service.id"
+        class="card"
+        :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'"
+      >
+        <span class="icon" :class="theme.isDarkMode ? 'icon-dark' : 'icon-light'">
+          <font-awesome-icon :icon="['fas', service.icon]" />
+        </span>
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">{{ service.title }}</h2>
+        <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ service.shortDescription }}</p>
+        <ul :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          <li v-for="feature in service.features.slice(0, 3)" :key="feature">{{ feature }}</li>
+        </ul>
+        <router-link
+          class="more"
+          :to="{ name: 'ServiceDetail', params: { id: service.id } }"
+          :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'"
+        >
+          En savoir plus
         </router-link>
-
-        <router-link :to="{ name: 'ServiceDetail', params: { id: 'e-commerce' }}" class="service-card" :class="theme.isDarkMode ? 'card-style-dark' : 'card-style-light'">
-          <img :class="theme.isDarkMode ? 'img-size-dark' : 'img-size-light'" src="./../assets/images/logos/logo-site/technologie.png" class="card-image" alt="Site E-commerce">
-          <div class="card-body">
-            <h3 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="card-title">Site E-commerce</h3>
-            <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="card-text">Je développe des boutiques en ligne sécurisées et intuitives, intégrant des fonctionnalités avancées pour une expérience d'achat fluide et agréable.</p>
-          </div>                
-        </router-link>
-
-        <router-link :to="{ name: 'ServiceDetail', params: { id: 'referencement' }}" class="service-card">
-          <img :class="theme.isDarkMode ? 'img-size-dark' : 'img-size-light'" src="./../assets/images/logos/logo-site/technologie.png" class="card-image" alt="Maintenance et support">
-          <div class="card-body">
-            <h3 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="card-title">Référencement naturel</h3>
-            <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="card-text">Je optimise vos sites web pour les moteurs de recherche, en utilisant des techniques de référencement naturel (SEO) avancées, pour augmenter leur visibilité et leur trafic organique.</p>
-          </div>                
-        </router-link>
-
-        <router-link :to="{ name: 'ServiceDetail', params: { id: 'maintenance' }}" class="service-card" :class="theme.isDarkMode ? 'card-style-dark' : 'card-style-light'">
-          <img :class="theme.isDarkMode ? 'img-size-dark' : 'img-size-light'" src="./../assets/images/logos/logo-site/technologie.png" class="card-image" alt="Maintenance et support">
-          <div class="card-body">
-            <h3 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="card-title">Maintenance et support</h3>
-            <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="card-text">J'offre des services de maintenance continue et de support technique pour garantir la performance et la sécurité de votre site web à long terme.</p>
-          </div>                
-        </router-link>
-      </div>
-
-      <div><h2>Ma façon de travailler</h2></div>
-
+      </article>
     </div>
   </section>
 </template>
 
 <script setup>
-defineProps(['theme', 'changeSection']);
+import { serviceData } from '@/data/services';
+
+defineProps(['theme']);
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/_utils.scss';
-@import '@/assets/styles/_functions.scss';
-@import '@/assets/styles/_variables.scss';
-@import '@/assets/styles/_global-text.scss';
-@import '@/assets/styles/_media-queries.scss';
-
-#service {
-  margin-bottom: rem(100);
-  margin-top: rem(10);
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  align-items: stretch;
 }
 
-.service-container {
-  @include flex-center;
-  @include flex-direction(column);
-  @include padding-x(rem(32));
-}
-
-.service-title {
-  @include margin-y(rem(24));
-  @include font-size-responsive(2rem, 3rem);
-  text-align: center;
-}
-
-.service-content {
-  @include flex-center;
-  @include flex-direction(column);
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: rem(32);
-}
-
-.service-description {
-  text-align: center;
-  max-width: 800px;
-  @include margin-y(rem(24));
-  @include font-size-responsive(0.7rem, 1rem);
-}
-
-.service-cards {
+.card {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: rem(32);
-  padding: rem(32);
+  flex-direction: column;
+  gap: 0.7rem;
+  min-height: 100%;
 }
 
-.service-card {
-  flex: 1 1 calc(33.333% - rem(32));
-  min-width: 250px;
-  max-width: 350px;
-  @include border-radius($border-radius);
-  @include box-shadow();
-  padding: rem(24);
-  transition: transform $transition-duration ease-in-out;
-
-  &:hover {
-    transform: translateY(-5px);
-  }
+.card h2 {
+  text-align: left;
 }
 
-.card-image {
-  width: 100%;
-  height: 200px;
-  border: 1px solid rgba(60, 56, 56, 0.348);
-  padding: rem(16);
-  object-fit: cover;
-  @include border-radius($border-radius);
+.card p {
+  margin: 0;
 }
 
-.card-body {
-  padding: rem(16);
+ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
 }
 
-.card-title {
-  @include margin-y(rem(16));
+.more {
+  margin-top: auto;
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: 600;
 }
 
-.card-text {
-  @include margin-y(rem(8));
+.icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.6rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.95rem;
 }
 
-@include media-breakpoint('down', 'md') {
-  .service-card {
-    flex: 1 1 calc(50% - rem(24));
-  }
-}
+.icon-light { background: $borderLightGardient; }
+.icon-dark { background: $borderDarkGardient; }
 
-@include media-breakpoint('down', 'sm') {
-  .service-card {
-    flex: 1 1 100%;
-  }
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
 }
 </style>

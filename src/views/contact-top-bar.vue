@@ -1,114 +1,95 @@
 <template>
-  <div class="contact-top-bar" :class="theme.isDarkMode ? 'contact-top-bar-dark' : 'contact-top-bar-light'">
-    <div class="reseau"><ul><li><i class="fa-brands fa-linkedin"></i></li>
-      <li><i class="fa-brands fa-github"></i></li>
-      <li><i class="fa-brands fa-facebook"></i></li></ul>
-    </div>
-    <div class="to-contact">
-      <div class="centered">
-        <font-awesome-icon :icon="['fas', 'phone']" />
-        <p>06 48 74 42 30</p>
-      </div>
-      <div class="to-contact-icon">
-        <i class="fa-solid fa-envelope"></i>
-        <a href="mailto:florent.vieville03@gmail.com" >florent.vieville03@gmail.com</a>
+  <div class="topbar" :class="theme.isDarkMode ? 'topbar-dark' : 'topbar-light'">
+    <div class="topbar-inner">
+      <ul class="socials">
+        <li>
+          <a :href="contactInfo.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </li>
+        <li>
+          <a :href="contactInfo.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </li>
+      </ul>
+      <div class="contacts">
+        <a :href="contactInfo.phoneHref">
+          <font-awesome-icon :icon="['fas', 'phone']" />
+          {{ contactInfo.phoneDisplay }}
+        </a>
+        <a :href="`mailto:${contactInfo.email}`">
+          <font-awesome-icon :icon="['fas', 'envelope']" />
+          {{ contactInfo.email }}
+        </a>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-const props = defineProps(['theme']);
+import { contactInfo } from '@/data/site';
 
-import { library } from '@fortawesome/fontawesome-svg-core';
-import { faPhone } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-
-library.add(faPhone);
-
-
+defineProps(['theme']);
 </script>
 
 <style lang="scss" scoped>
+.topbar {
+  font-size: 0.78rem;
+}
 
-.contact-top-bar {
-  width: 100%;
-  padding: rem(16);
+.topbar-light {
+  background: rgba(116, 108, 247, 0.12);
+  color: #1a1a1a;
+}
+
+.topbar-dark {
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.topbar-inner {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  background-color: #00000015;
-  margin-bottom: rem(16);
-  font-size: rem(12);
-}
-.to-contact {
-  @include flex-center;
-  gap: rem(36);
-
-  .appelez-moi {
-    color: #0000ff;
-    font-weight: 600;
-  }
-
-  .centered {
-    display: flex;
-    gap: rem(8);
-  }
-
-  & div {
-    background-color: #bfb6b6a8;
-    padding: rem(8);
-    border-radius: rem(8);  
-
-
-    & p {
-      font-size: rem(12);
-    }
-  }
-}
-
-
-.to-contact-icon {
-  display: flex;
-  gap: rem(8);
   align-items: center;
-
-  a {
-    color: #0000ff;
-    text-decoration: none;
-    font-weight: 600;
-
-    &:hover {
-      text-decoration: underline;
-    } 
-  }
-
+  gap: 1rem;
+  padding: 0.55rem 0;
 }
 
-.contact-top-bar-dark {
-  color: white;
-  background-color: #00000015;  
+.socials,
+.contacts {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.contact-top-bar-light {
-  color: white;
-  background-color: #00000015;
+a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.reseau {
-  @include flex-row;
-
-  ul {
-    @include flex-row;
-    gap: rem(16);
-  }
-
-  li {
-    @include flex-center;
-  }
-
-  i {
-    font-size: rem(16);
-  }
+a:hover {
+  text-decoration: underline;
 }
 
+@media (max-width: 700px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
 </style>

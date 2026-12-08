@@ -6,7 +6,7 @@ import axios from 'axios';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const BASE_URL = 'https://thedragonslairwebdeveloper.com';
+const BASE_URL = 'https://www.thedragonslairwebdeveloper.com';
 const ROUTER_PATH = path.join(__dirname, 'src', 'router', 'index.js');
 const SITEMAP_PATH = path.join(__dirname, 'public', 'sitemap.xml');
 
@@ -30,7 +30,14 @@ if (!fs.existsSync(ROUTER_PATH)) {
 }
 
 const EXCLUDED_ROUTES = [
-    // Routes à exclure
+    'privacyPolicy',
+];
+
+const SERVICE_ROUTES = [
+    '/service/site-vitrine',
+    '/service/e-commerce',
+    '/service/referencement',
+    '/service/maintenance',
 ];
 
 async function generateSitemap() {
@@ -39,11 +46,8 @@ async function generateSitemap() {
     const routerContent = await fs.promises.readFile(ROUTER_PATH, 'utf-8');
     console.log('Router content length:', routerContent.length);
     const staticRoutes = extractRoutes(routerContent);
-    
-    // Récupérer les articles dynamiques
     const dynamicRoutes = await fetchDynamicRoutes();
-    
-    const allRoutes = [...staticRoutes, ...dynamicRoutes];
+    const allRoutes = [...new Set([...staticRoutes, ...SERVICE_ROUTES, ...dynamicRoutes])];
     console.log('All routes:', allRoutes);
 
     let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n';

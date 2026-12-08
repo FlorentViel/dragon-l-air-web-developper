@@ -3,11 +3,11 @@
 /* background css */
 
 body {
-  width: 100vw;
-  height: 100svh;
+  min-height: 100vh;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
 }
 
 

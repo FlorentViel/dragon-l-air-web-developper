@@ -1,160 +1,127 @@
 <template>
-  <section id="service-detail" :class="theme.isDarkMode ? 'dark-mode' : 'light-mode'">
-    <div class="container">
-      <!-- Bouton retour -->
-      <button class="back-button" @click="$router.go(-1)">
-        <font-awesome-icon icon="arrow-left" /> Retour
-      </button>
+  <section v-if="service">
+    <router-link class="back" :to="{ name: 'service' }" :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'">
+      <font-awesome-icon icon="arrow-left" /> Retour aux services
+    </router-link>
 
-      <div class="service-detail">
-        <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">{{ service.title }}</h1>
-        <div class="service-content">
-          <img :src="service.image" :alt="service.title" class="service-image">
-          <div class="service-description">
-            <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ service.description }}</p>
-            <ul v-if="service.features">
-              <li v-for="(feature, index) in service.features" :key="index">
-                {{ feature }}
-              </li>
-            </ul>
-          </div>
+    <header class="page-intro">
+      <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">{{ service.title }}</h1>
+      <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ service.shortDescription }}</p>
+    </header>
+
+    <div class="detail panel" :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+      <img v-if="service.image" :src="service.image" :alt="service.title">
+      <div class="layout">
+        <div class="copy">
+          <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ service.description }}</p>
+          <Button :to="{ name: 'contact' }" :theme="theme">Demander ce service</Button>
         </div>
+        <ul v-if="service.features" :class="theme.isDarkMode ? 'features-dark' : 'features-light'">
+          <li v-for="feature in service.features" :key="feature">{{ feature }}</li>
+        </ul>
       </div>
     </div>
   </section>
+  <section v-else class="page-intro">
+    <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">Service introuvable</h1>
+    <router-link :to="{ name: 'service' }">Retour aux services</router-link>
+  </section>
 </template>
 
-<script>
-import { serviceData } from '@/data/services'
+<script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import { useHead } from '@unhead/vue';
+import { serviceData } from '@/data/services';
+import { SITE_NAME, SITE_URL } from '@/data/site';
+import Button from '@/components/Button.vue';
 
-export default {
-  name: 'ServiceDetail',
-  props: ['theme'],
-  data() {
-    return {
-      service: {}
-    }
-  },
-  created() {
-    const serviceId = this.$route.params.id
-    this.service = serviceData.find(s => s.id === serviceId) || {
-      title: 'Service non trouvé',
-      description: 'Ce service n\'existe pas.'
-    }
+defineProps(['theme']);
+
+const route = useRoute();
+const service = computed(() => serviceData.find((item) => item.id === route.params.id));
+
+useHead(computed(() => {
+  if (!service.value) {
+    return { title: `Service introuvable | ${SITE_NAME}` };
   }
-}
+  const title = `${service.value.title} | ${SITE_NAME}`;
+  const description = service.value.shortDescription;
+  const url = `${SITE_URL}/service/${service.value.id}`;
+  return {
+    title,
+    meta: [
+      { name: 'description', content: description },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: url },
+    ],
+    link: [{ rel: 'canonical', href: url }],
+  };
+}));
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/_utils.scss';
-
-.service-detail {
-  padding: rem(32);
-  
-  h1 {
-    margin-bottom: rem(24);
-    text-align: center;
-    @include font-size-responsive(2rem, 3rem);
-  }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  margin-bottom: 1rem;
 }
 
-.back-button {
-  margin: rem(16) 0;
-  padding: rem(8) rem(16);
-  border: none;
-  border-radius: $border-radius;
-  cursor: pointer;
-  transition: all $transition-duration ease;
-  
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-.service-content {
+.detail {
   display: flex;
-  gap: rem(32);
-  margin-top: rem(24);
-  
-  @include media-breakpoint(down, md) {
-    @include flex-column;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+img {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+p {
+  margin: 0 0 1.1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+li {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.55rem;
+}
+
+.features-light li {
+  background: rgba(116, 108, 247, 0.1);
+  color: #1a1a1a;
+}
+
+.features-dark li {
+  background: rgba(115, 0, 255, 0.22);
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
   }
 }
 
-.service-image {
-  width: 500px;
-  height: 300px;
-  object-fit: contain;
-  border: 1px solid rgba(60, 56, 56, 0.348);
-  padding: rem(16);
-  border-radius: $border-radius;
-  background-color: white;
-  
-  @include media-breakpoint(down, md) {
-    width: 100%;
-    max-width: 400px;
-    height: 250px;
-    margin: 0 auto;
-  }
-}
-
-.service-description {
-  flex: 1;
-  
-  p {
-    margin-bottom: rem(16);
-    @include font-size-responsive(0.7rem, 1rem);
-  }
-  
-  ul {
-    list-style-type: none;
-    padding-left: rem(16);
-    
-    li {
-      margin-bottom: rem(8);
-      @include font-size-responsive(0.7rem, 1rem);
-      &:before {
-        content: "•";
-        margin-right: rem(8);
-        font-weight: bold;
-      }
-    }
-  }
-}
-
-// Styles pour le mode sombre
-.dark-mode {
-  background: $bgDark2;
-  color: $white;
-
-  .back-button {
-    background: $StartDarkGradient;
-    color: $white;
-    &:hover {
-      background: $EndDarkGradient;
-    }
-  }
-
-  .service-description ul li:before {
-    color: $StartDarkGradient; // Utilise la couleur du thème sombre
-  }
-}
-
-// Styles pour le mode clair
-.light-mode {
-  background: $bgLight2;
-  color: $black;
-
-  .back-button {
-    background: $StartLightGradient;
-    color: $white;
-    &:hover {
-      background: $EndLightGradient;
-    }
-  }
-
-  .service-description ul li:before {
-    color: $EndLightGradient; // Utilise la couleur du thème clair
-  }
-}
-</style> 
+</style>

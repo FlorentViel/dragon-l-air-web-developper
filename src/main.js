@@ -3,7 +3,7 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import { createApp } from 'vue';
 import { createStore } from 'vuex';
-import { createHead } from '@vueuse/head';
+import { createHead } from '@unhead/vue/client';
 import App from './App.vue';
 import router from './router';
 import siteMetrics from './plugins/site-metrics';
@@ -11,10 +11,29 @@ import siteMetrics from './plugins/site-metrics';
 // Configuration Font Awesome
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { faArrowLeft, faArrowRight, faArrowDown } from '@fortawesome/free-solid-svg-icons';
+import {
+  faArrowLeft,
+  faArrowRight,
+  faArrowDown,
+  faGlobe,
+  faCartShopping,
+  faMagnifyingGlass,
+  faWrench,
+  faPhone,
+  faEnvelope,
+} from '@fortawesome/free-solid-svg-icons';
 
-// Ajout des icônes à la bibliothèque
-library.add(faArrowLeft, faArrowRight, faArrowDown);
+library.add(
+  faArrowLeft,
+  faArrowRight,
+  faArrowDown,
+  faGlobe,
+  faCartShopping,
+  faMagnifyingGlass,
+  faWrench,
+  faPhone,
+  faEnvelope,
+);
 
 const app = createApp(App);
 const head = createHead();

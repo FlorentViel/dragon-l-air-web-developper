@@ -3,8 +3,8 @@
       <span class="theme-toggle-text" :class="theme.isDarkMode ? 'text-white' : 'text-dark'">
         {{ theme.isDarkMode ? 'Mode jour' : 'Mode nuit' }}
       </span>
-      <input type="checkbox" class="checkbox" id="checkbox-right" v-model="theme.isDarkMode" @click="toggleThemeAndEmit">
-      <label for="checkbox-right" class="checkbox-label" :class="theme.isDarkMode ? 'checkbox-label-dark' : 'checkbox-label-light'">
+      <input type="checkbox" class="checkbox" id="theme-switch" :checked="theme.isDarkMode" :aria-label="theme.isDarkMode ? 'Passer en mode jour' : 'Passer en mode nuit'" @change="toggleThemeAndEmit">
+      <label for="theme-switch" class="checkbox-label" :class="theme.isDarkMode ? 'checkbox-label-dark' : 'checkbox-label-light'">
         <i class="fas fa-moon"></i>
         <i class="fas fa-sun"></i>
         <span class="ball"></span>

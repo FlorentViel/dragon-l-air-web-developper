@@ -1,205 +1,143 @@
 <template>
-  <section id="about" class="container">
-    <div>
-      <div id="card" @mousemove="handleCardEffect" @mouseleave="resetCardEffect">
-        <div>
-          <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">&Agrave; propos de moi</h1>
-        </div>
-        <section :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'" class="blocPresentation text-style">
-          <div>
-            
-            <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'" class="animate-text title h1">Florent Vieville <br> Développeur web freelance</h2>
-            <div class="d-flex">
-              <img src="./../assets/images/pictures/photo-profil-removebg.png" class="img-fluid photo-profil" alt="Photo de profil"/>
-            </div>
-            <section class="about-me-content">
-              <article class="accordion-item" @click="toggleAccordion(0)" :class="{ active: activeIndex === 0 }">
-                <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
-                  Qui suis-je ?
-                  <font-awesome-icon 
-                    :icon="['fas', 'arrow-down']" 
-                    :class="[
-                      theme.isDarkMode ? 'icon-dark' : 'icon-light',
-                      { 'rotate': activeIndex === 0 }
-                    ]" 
-                    class="accordion-icon"
-                  />
-                </h3>
-                <div class="accordion-content" :style="accordionStyle(0)">
-                  <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="paragraphe">
-                    Je suis un développeur web freelance qui commence son activité. 
-                    J'ai développé les outils nécessaires pour évoluer à mon compte et de continuer à développer mes compétences. 
-                    Je suis d'un naturel calme, à l'écoute et curieux et je m'oriente vers le développement de site pour les entreprises, 
-                    entrepreneurs ou indépendants qui aurait besoins de mettre en avant ses activités, produits et/ou services. 
-                  </p>
-                </div>
-              </article>
+  <section>
+    <header class="page-intro">
+      <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">À propos</h1>
+      <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+        Florent Vieville, développeur web freelance. Je conçois des sites pour présenter une activité, des produits ou des services.
+      </p>
+    </header>
 
-              <article class="accordion-item" @click="toggleAccordion(1)" :class="{ active: activeIndex === 1 }">
-                <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
-                  Mon parcours professionnel
-                  <font-awesome-icon 
-                    :icon="['fas', 'arrow-down']" 
-                    :class="[
-                      theme.isDarkMode ? 'icon-dark' : 'icon-light',
-                      { 'rotate': activeIndex === 1 }
-                    ]" 
-                    class="accordion-icon"
-                  />
-                </h3>
-                <div class="accordion-content" :style="accordionStyle(1)">
-                  <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="paragraphe">
-                    J'ai développé des sites web pour des entreprises, entrepreneurs ou indépendants qui aurait besoins de mettre en avant ses activités, produits et/ou services. 
-                    Je suis d'un naturel calme, à l'écoute et curieux et je m'oriente vers le développement de site pour les entreprises,
-                    entrepreneurs ou indépendants qui aurait besoins de mettre en avant ses activités, produits et/ou services. 
-                    Je suis d'un naturel calme, à l'écoute et curieux et je m'oriente vers le développement de site pour les entreprises,
-                    entrepreneurs ou indépendants qui aurait besoins de mettre en avant ses activités, produits et/ou services. 
-                  </p>
-                </div>
-              </article>
-
-              <article class="accordion-item" @click="toggleAccordion(2)" :class="{ active: activeIndex === 2 }">
-                <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'" class="accordion-header">
-                  Mes compétences
-                  <font-awesome-icon 
-                    :icon="['fas', 'arrow-down']" 
-                    :class="[
-                      theme.isDarkMode ? 'icon-dark' : 'icon-light',
-                      { 'rotate': activeIndex === 2 }
-                    ]" 
-                    class="accordion-icon"
-                  />
-                </h3>
-                <div class="accordion-content" :style="accordionStyle(2)">
-                  <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'" class="paragraphe">
-                    Je suis d'un naturel calme, à l'écoute et curieux et je m'oriente vers le développement de site pour les entreprises,
-                    entrepreneurs ou indépendants qui aurait besoins de mettre en avant ses activités, produits et/ou services. 
-                  </p>
-                </div>
-              </article>
-            </section>
-          </div>
-        </section>
+    <div class="intro" :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+      <img src="@/assets/images/pictures/photo-profil-removebg.png" alt="Portrait de Florent Vieville" />
+      <div>
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Qui suis-je ?</h2>
+        <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          Je commence mon activité de développeur web à mon compte. J'ai mis en place les outils pour travailler
+          en indépendant et je continue à développer mes compétences. D'un naturel calme, à l'écoute et curieux,
+          je m'adresse aux entreprises, aux entrepreneurs et aux indépendants qui veulent un site clair pour
+          mettre en avant ce qu'ils font.
+        </p>
       </div>
     </div>
+
+    <div class="grid">
+      <article :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Ce que je réalise</h2>
+        <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          Des sites vitrines, des boutiques en ligne, le référencement naturel et la maintenance.
+          Chaque projet part de votre activité : les pages utiles, un parcours simple, et un site lisible sur téléphone.
+        </p>
+      </article>
+      <article :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Ma façon de travailler</h2>
+        <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          On échange d'abord sur le besoin. Je propose ensuite une structure, je développe le site,
+          puis je le mets en ligne. Vous gardez un interlocuteur unique, du premier message jusqu'au suivi.
+        </p>
+      </article>
+    </div>
+
+    <h2 class="skills-title" :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Compétences</h2>
+    <ul class="skills">
+      <li v-for="skill in skills" :key="skill.name" :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+        <img :src="skill.src" :alt="skill.name" />
+        <span :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ skill.name }}</span>
+      </li>
+    </ul>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { skills } from '@/data/skills';
 
-const props = defineProps(['theme']);
-const activeIndex = ref(0);
-
-const toggleAccordion = (index) => {
-  activeIndex.value = activeIndex.value === index ? null : index;
-};
-
-const accordionStyle = (index) => {
-  const isActive = activeIndex.value === index;
-  return {
-    maxHeight: isActive ? '1000px' : '0',
-    opacity: isActive ? '1' : '0',
-    transform: `translateX(${isActive ? '0' : '-100%'})`,
-  };
-};
+defineProps(['theme']);
 </script>
 
 <style lang="scss" scoped>
-
-.container {
-  @include flex-center;
-  flex-direction: column;
-  padding: rem(32) ;
+.intro {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
 }
 
-.about-me-content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: rem(16);
-}
-
-.h1-dark, .h1-light {
-  padding-bottom: rem(42) ;
-}
-
-.blocPresentation {
-  @include border-radius($border-radius);
-  @include box-shadow();
-  padding: rem(16) rem(32);
-  transition: transform $transition-duration ease-in-out;
-  width: 100%;
-}
-
-.float-start {
-  float: left;
-}
-
-.title {
-  padding-bottom: rem(32);
-}
-
-.photo-profil {
-  width: 100%;
-  max-width: rem(150);
+.intro img {
+  width: 120px;
+  height: auto;
   margin: 0 auto;
 }
 
-.paragraphe {
-  text-align: justify;
-  padding-top: rem(16);
-  padding-bottom: rem(16);
-  line-height: rem(32);
-  width: 100%;
+.intro h2,
+.grid h2,
+.skills-title {
+  text-align: left;
 }
 
-.accordion-item {
-  cursor: pointer;
-  margin-bottom: rem(16);
-  width: 100%;
+.intro p,
+.grid p {
+  margin-top: 0.4rem;
 }
 
-.accordion-header {
-  padding: rem(8) rem(16);
-  position: relative;
-  transition: all $transition-duration ease-in-out;
-  width: 100%;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.skills-title {
+  margin: 1.5rem 0 0.65rem;
+}
+
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+
+.skills li {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
 
-  &:hover {
-    background-color: rgba($StartLightGradient, 0.1);
+.skills img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 0.45rem;
+  padding: 0.25rem;
+}
+
+@media (max-width: 800px) {
+  .intro,
+  .grid,
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .intro h2,
+  .grid h2,
+  .skills-title {
+    text-align: center;
   }
 }
 
-.accordion-content {
-  overflow: hidden;
-  transition: all 0.5s ease-in-out;
-  max-height: 0;
-  opacity: 0;
-  transform: translateX(-100%);
-  width: 100%;
-}
-
-.accordion-item.active {
-  .accordion-header {
-    background-color: rgba($StartLightGradient, 0.1);
+@media (max-width: 520px) {
+  .grid,
+  .skills {
+    grid-template-columns: 1fr;
   }
-
-  .accordion-content {
-    max-height: 1000px;
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.accordion-icon {
-  transition: transform 0.3s ease;
-}
-
-.rotate {
-  transform: rotate(180deg);
 }
 </style>

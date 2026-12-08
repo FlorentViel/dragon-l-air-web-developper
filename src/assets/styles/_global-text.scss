@@ -26,32 +26,26 @@
 :is(.h1-light) {
   color: $StartLightGradient;
   -webkit-text-stroke: 0px !important;
-  @include font-size-responsive(2rem, 3rem);
 }
 
 :is(.h2-light, h2) {
   color: $EndLightGradient;
-  @include font-size-responsive(1.5rem, 2.5rem);
 }
 
 :is(.h3-light, h3) {
   color: $EndLightGradient;
-  @include font-size-responsive(1.2rem, 1.5rem);
 }
 
 :is(.h1-dark) {
   color: $textPrimaryDark;
-  @include font-size-responsive(2rem, 3rem);
 }
 
 :is(.h2-dark) {
   color: $EndDarkGradient;
-  @include font-size-responsive(1.5rem, 2.5rem);
 }
 
 :is(.h3-dark, h3) {
   color: $EndDarkGradient;
-  @include font-size-responsive(1.2rem, 1.5rem);
 }
 
 
@@ -104,9 +98,22 @@
 /* h1, h2 */
   
 h1, h2, h3 {
-    transition: .5s ease;
-    font-weight: bold !important;  
-  }
+  transition: .5s ease;
+  font-weight: 700 !important;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.15rem);
+}
+
+h2 {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+}
+
+h3 {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+}
 
 
   
@@ -141,8 +148,9 @@ h1, h2, h3 {
  
   /* p style */
   
-  p, label {
-    @include font-size-responsive(0.7rem, 1rem);
+  p, label, li {
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
   
   /* indentation first line */

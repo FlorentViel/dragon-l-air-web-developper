@@ -1,224 +1,255 @@
 <template>
-  <section id="welcome" class="section container">
-    <div class="welcome-content">
-      <div class="profile-picture-container">
-        <!-- Profil-picture -->
-        <img
-          id="profil_picture"
-          :class="theme.isDarkMode ? 'photo-dark' : 'photo-light'"
-          class="img-fluid"
-          :src="theme.isDarkMode ? images.nightLogo : images.lightLogo"
-          alt="Photo de profil"
-        />
-      </div>
-      <!-- main-bloc -->
-      <div
-        id="content"
-        class="content-body"
-        :class="theme.isDarkMode ? 'main-bloc-dark' : 'main-bloc-light'"
-        @mousemove="handlecontentEffect"
-        @mouseleave="resetcontentEffect"
-        ref="content"
-      >
-        <h1
-          :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'"
-          class="content-title animate-text title"
-          :style="{ '--delay': '0.5s' }"
-        >
-          Dragon's Lair
-        </h1>
-        <h1
-          :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'"
-          class="content-title animate-text"
-          :style="{ '--delay': '0.7s' }"
-        >
-          Web Developper
-        </h1>
-        <p
-          :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'"
-          class="animate-text text-style"
-          :style="{ '--delay': '0.9s' }"
-        >
-          Passionné par le web avec une expértise en
-          <strong class="text-style">front-end</strong> et
-          <strong class="text-style">back-end</strong>.
+  <div>
+    <section class="hero">
+      <img
+        class="hero-logo"
+        :src="theme.isDarkMode ? images.nightLogo : images.lightLogo"
+        alt="Logo Dragon's Lair"
+      />
+      <div>
+        <p class="eyebrow" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          Florent Vieville · développeur web freelance
         </p>
-        <div class="button-container">
-          <div class="animate-text" :style="{ '--delay': '0.13s' }">
-            <Button :to="{ name: 'aboutMe' }" :theme="theme">
-              À propos de moi
-            </Button>
-          </div>
-          <div class="animate-text" :style="{ '--delay': '0.13s' }">
-            <Button :to="{ name: 'service' }" :theme="theme">
-              Mes services
-            </Button>
-          </div>
+        <h1 :class="theme.isDarkMode ? 'h1-dark' : 'h1-light'">Dragon's Lair</h1>
+        <p class="lead" :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          Sites vitrines, boutiques en ligne et référencement, conçus pour les entreprises,
+          les indépendants et les entrepreneurs qui veulent présenter leur activité.
+        </p>
+        <div class="actions">
+          <Button :to="{ name: 'service' }" :theme="theme">Voir les services</Button>
+          <Button :to="{ name: 'contact' }" :theme="theme">Me contacter</Button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Ce que je propose</h2>
+        <router-link :to="{ name: 'service' }" :class="theme.isDarkMode ? 'footerTextDark' : 'footerTextLight'">
+          Tous les services
+        </router-link>
+      </div>
+      <div class="cards">
+        <router-link
+          v-for="service in serviceData"
+          :key="service.id"
+          class="card"
+          :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'"
+          :to="{ name: 'ServiceDetail', params: { id: service.id } }"
+        >
+          <span class="icon" :class="theme.isDarkMode ? 'icon-dark' : 'icon-light'">
+            <font-awesome-icon :icon="['fas', service.icon]" />
+          </span>
+          <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'">{{ service.title }}</h3>
+          <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ service.shortDescription }}</p>
+        </router-link>
+      </div>
+    </section>
+
+    <section class="split" :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+      <img class="portrait" src="@/assets/images/pictures/photo-profil-removebg.png" alt="Portrait de Florent Vieville" />
+      <div>
+        <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Un interlocuteur à l'écoute</h2>
+        <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">
+          Je démarre mon activité de développeur web freelance. Je construis les outils pour travailler
+          à mon compte et je continue d'apprendre. Calme, curieux et à l'écoute, j'accompagne celles
+          et ceux qui ont besoin d'un site pour mettre en avant leurs activités, leurs produits ou leurs services.
+        </p>
+        <Button :to="{ name: 'aboutMe' }" :theme="theme">En savoir plus</Button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 :class="theme.isDarkMode ? 'h2-dark' : 'h2-light'">Comment je travaille</h2>
+      <ol class="steps">
+        <li v-for="(step, index) in steps" :key="step.title" :class="theme.isDarkMode ? 'panel-dark' : 'panel-light'">
+          <span class="step-index">0{{ index + 1 }}</span>
+          <h3 :class="theme.isDarkMode ? 'h3-dark' : 'h3-light'">{{ step.title }}</h3>
+          <p :class="theme.isDarkMode ? 'text-color-dark' : 'text-color-light'">{{ step.text }}</p>
+        </li>
+      </ol>
+    </section>
+  </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useHead } from '@vueuse/head';
 import { images } from '@/config/images';
+import { serviceData } from '@/data/services';
 import Button from '@/components/Button.vue';
 
-const props = defineProps(['theme', 'selectedSection']);
-const content = ref(null);
+defineProps(['theme']);
 
-// Configuration SEO avec useHead
-useHead({
-  title: "Dragon's Lair Web Developer - Portfolio Florent VIEVILLE",
-  meta: [
-    {
-      name: 'description',
-      content: 'Développeur web freelance spécialisé dans la création de sites web sur mesure, e-commerce et référencement naturel. Expert Vue.js basé en France.'
-    },
-    {
-      name: 'keywords',
-      content: 'développeur web, freelance, création site internet, e-commerce, SEO, Vue.js, développement web'
-    },
-    {
-      property: 'og:title',
-      content: "Dragon's Lair Web Developer - Portfolio Florent VIEVILLE"
-    },
-    {
-      property: 'og:description',
-      content: 'Développeur web freelance spécialisé dans la création de sites web sur mesure, e-commerce et référencement naturel.'
-    },
-    {
-      property: 'og:type',
-      content: 'website'
-    },
-    {
-      property: 'og:url',
-      content: 'https://www.thedragonslairwebdeveloper.com'
-    }
-  ]
-});
-
-const handlecontentEffect = (event) => {
-  const contentWidth = content.value.offsetWidth;
-  const degIncrement = 4;
-
-  const getRotateDeg = (input) => {
-    if (input < contentWidth * 0.33) {
-      return `-${degIncrement * 3}deg`;
-    } else if (input >= contentWidth * 0.33 && input < contentWidth * 0.66) {
-      return `-${degIncrement}deg`;
-    } else if (input >= contentWidth * 0.66 && input < contentWidth * 0.5) {
-      return "0deg";
-    } else if (input >= contentWidth * 0.5 && input < contentWidth * 0.33) {
-      return `${degIncrement}deg`;
-    } else {
-      return `${degIncrement * 3}deg`;
-    }
-  };
-
-  const rotateX = getRotateDeg(event.clientY - content.value.getBoundingClientRect().top);
-  const rotateY = getRotateDeg(event.clientX - content.value.getBoundingClientRect().left);
-  content.value.style.transform = `rotateX(${rotateX}) rotateY(${rotateY})`;
-};
-
-const resetcontentEffect = () => {
-  content.value.style.transform = `none`;
-};
-
-onMounted(() => {
-  content.value.addEventListener("mousemove", handlecontentEffect);
-  content.value.addEventListener("mouseleave", resetcontentEffect);
-});
+const steps = [
+  { title: 'Échange', text: 'On clarifie votre activité, vos pages et ce que le site doit permettre.' },
+  { title: 'Conception', text: 'Je propose une structure claire, lisible sur mobile comme sur ordinateur.' },
+  { title: 'Développement', text: 'Le site est construit sur mesure, avec les contenus et les formulaires dont vous avez besoin.' },
+  { title: 'Mise en ligne', text: 'Je livre le site, je vérifie les bases du référencement et je reste disponible ensuite.' },
+];
 </script>
 
 <style lang="scss" scoped>
-/* Animation css */
-.animate-text {
-  opacity: 0; /* Set initial opacity to 0 */
-  animation: slideInFromRight 1.6s ease-out forwards; /* Add 'forwards' to keep the end state of the animation */
-  animation-delay: var(--delay);
-}
-
-/* Animate router btn */
-.animate-text .btn {
-  opacity: 0; /* Set initial opacity to 0 */
-  animation: slideInFromRight 1s ease-out forwards; /* Add 'forwards' to keep the end state of the animation */
-  animation-delay: var(--delay);
-  animation-delay: 1.31s;
-}
-
-@keyframes slideInFromRight {
-  0% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-/* Welcome bloc css */
-#welcome {
-  padding: rem(64);
-  overflow-x: hidden;
-}
-
-.welcome-content {
-  @include flex-row;
-  gap: rem(64);
+.hero {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1.25rem;
   align-items: center;
-  position: relative;
+  margin-bottom: 2.75rem;
 }
 
-.content-body {
-  gap: rem(19);
-  @include flex-column;
-}
-
-.profile-picture-container {
-  flex: 1 1 10%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#profil_picture {
+.hero-logo {
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
-  @media (max-width: 768px) {
-    width: 250px;
-    margin-bottom: rem(32); // 2rem
-  }
+  object-fit: cover;
 }
 
-#content {
-  flex: 1 1 60%;
-  padding: rem(32);
-  border-radius: 1.5rem;
-  transition: 0.5s;
-  position: relative;
-  height: max-content;
-
-  @media (max-width: 768px) {
-    width: 100%;
-    flex: 1 1 100%;
-  }
+.eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
 }
 
-.content-title {
-  text-align: center;
+.hero h1 {
+  text-align: left;
 }
 
-.text-style {
-  font-weight: bold;
-  text-align: center;
+.lead {
+  max-width: 38rem;
+  margin: 0.45rem 0 0.9rem;
 }
 
-.button-container {
+.actions {
   display: flex;
-  justify-content: space-evenly;
-  padding-top: rem(16); // 1rem
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.block {
+  margin-top: 2.5rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.section-head h2,
+.block > h2 {
+  text-align: left;
+}
+
+.cards,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+}
+
+.card {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3,
+.steps h3 {
+  text-align: left;
+}
+
+.icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.icon-light { background: $borderLightGardient; }
+.icon-dark { background: $borderDarkGardient; }
+
+.split {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.portrait {
+  width: 120px;
+  height: auto;
+}
+
+.split h2 {
+  text-align: left;
+}
+
+.split p {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.step-index {
+  font-weight: 700;
+  color: $EndLightGradient;
+}
+
+@media (max-width: 900px) {
+  .cards,
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero h1,
+  .section-head h2,
+  .block > h2,
+  .split h2,
+  .card h3,
+  .steps h3 {
+    text-align: center;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
 }
 </style>
